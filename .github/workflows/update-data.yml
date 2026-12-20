@@ -2,7 +2,7 @@ name: Update UIU data
 
 on:
   schedule:
-    - cron: "17 2 * * *" # every day, 8:17 in Dhaka
+    - cron: "0 2 * * *" # every day at 8:00 in Dhaka
   workflow_dispatch:
 
 permissions:

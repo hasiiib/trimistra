@@ -56,6 +56,22 @@ describe("exam rules", () => {
 });
 
 describe("Course Selection", () => {
+  it("adds up the credits, and says which are not published", async () => {
+    serve({}, { ...routine, courses: [...routine.courses, course("BDS 1202", 2, 1, { title: "", credit: null })] });
+    render(<App />);
+    const user = userEvent.setup();
+    const total = () => screen.getByText(/Total credit/).textContent;
+    await user.click(await screen.findByRole("button", { name: "Add CSE 4509" }));
+    expect(total()).toBe("Total credit: 3");
+    await user.click(screen.getByRole("button", { name: "Add CSE 1112" }));
+    expect(total()).toBe("Total credit: 4");
+    await user.click(screen.getByRole("button", { name: "Add BDS 1202" }));
+    expect(total()).toBe("Total credit: 4+");
+    expect(screen.getByText(/not published the credit of BDS 1202/)).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Remove CSE 4509" }));
+    expect(total()).toBe("Total credit: 1+");
+  });
+
   it("places courses in the routine and warns about clashes", async () => {
     serve({ upcoming: "Spring 2027", problems: {} });
     render(<App />);

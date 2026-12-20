@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from uiu.codes import find_codes  # noqa: E402
 from uiu import exams as exam_reader  # noqa: E402
+from uiu.courses import parse_plan  # noqa: E402
 from uiu.exams import BadNotice, _friday_slots, parse_cell, read_cell, read_time  # noqa: E402
 from uiu.scan import Cell, Page  # noqa: E402
 from uiu.sections import complete, html_rows, sections_from_rows  # noqa: E402
@@ -192,3 +193,47 @@ def test_section_lists_follow_the_upcoming_trimester(monkeypatch):
     # Summer is announced: Spring's list is not taken for it, and Summer's is.
     assert run([routine("Spring 2027")], spring, "Summer 2027") is spring
     assert run([routine("Summer 2027"), routine("Spring 2027")], spring, "Summer 2027")["trimester"] == "Summer 2027"
+
+
+def test_course_plan_pages():
+    table = """<table><tr><td>1</td><td>CSE 4523</td><td>Simulation and Modeling</td><td>3.0</td></tr>
+    <tr><td>15</td><td><b>15 CSE 4519</b></td><td>Distributed&nbsp;Systems</td><td>3.0</td></tr>
+    <tr><td>CSE 4853</td><td>Internet of Things</td><td>3.0</td><td>EEE 4523</td><td>Internet of Things &#8211; I</td><td>3.0</td></tr>
+    <tr><td>6</td><td>Core Courses</td><td>54.0</td><td>14.0</td></tr></table>"""
+    found = parse_plan(table)
+    assert found["CSE 4523"] == {"title": "Simulation and Modeling", "credit": 3}
+    assert found["CSE 4519"]["title"] == "Distributed Systems" and found["EEE 4523"]["title"] == "Internet of Things - I"
+    assert len(found) == 4
+    detail = """<p>ENG 1011</p><h3>CSE 4000A: Final Year Design Project &#8211; I</h3><p>Course Code:</p><p>CSE 4000 A</p>
+    <p>Credit Hour:</p><p>2.00</p><p>Prerequisite:</p><p>N/A</p><h3>DS 1502 Programming Laboratory</h3>
+    <p>Course Code:</p><p>DS 1502</p><p>Credit Hour:</p><p>1.0</p>"""
+    assert parse_plan(detail) == {
+        "CSE 4000A": {"title": "Final Year Design Project - I", "credit": 2},
+        "DS 1502": {"title": "Programming Laboratory", "credit": 1},
+    }
+
+
+def test_the_course_list_decides_titles_and_credits():
+    plans = {
+        "CSE 4523": {"title": "Simulation and Modeling", "credit": 3, "programs": ["BSCSE"]},
+        "CSE 4399": {"title": "Special Topics", "credit": 3, "programs": ["BSCSE"]},
+    }
+    old = {"CSE 4399": {"title": "Special Topics - Robots", "credit": 1, "programs": [], "aliases": []}}
+    catalog = update_data.learn_plans(old, plans)
+    assert catalog["CSE 4399"] == {"title": "Special Topics - Robots", "credit": 3, "programs": ["BSCSE"], "aliases": []}
+    # A routine that came out before UIU listed the course is completed later.
+    exams = {"courses": [{"code": "CSE 4523", "title": "", "credit": None}, {"code": "BDS 1202", "title": "", "credit": None}]}
+    first, unknown = update_data.with_credits(exams, catalog)["courses"]
+    assert (first["title"], first["credit"]) == ("Simulation and Modeling", 3) and unknown["credit"] is None
+
+
+def test_misread_offering_codes():
+    catalog = {"DS 3522": {"title": "Data Visualization Laboratory", "credit": 1, "programs": ["BSDS"], "aliases": []}}
+    offered = [
+        offer("DS 3322", None, None, title="Data Visualization Laboratory"),
+        offer("DS 449", None, None),
+        offer("DS 4999", None, None, title="A new course"),
+    ]
+    result = {c["code"]: c for c in combine([entry("CSE 4509", 1, 1)], offered, catalog, scanned=True)}
+    assert set(result) == {"CSE 4509", "DS 3522", "DS 4999"}
+    assert result["DS 3522"]["credit"] == 1 and not result["DS 3522"]["check"] and result["DS 4999"]["check"]

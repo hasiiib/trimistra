@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from functools import total_ordering
 
 CSE = "https://cse.uiu.ac.bd"
+DS = "https://datascience.uiu.ac.bd"
 MAIN = "https://www.uiu.ac.bd"
 SEASONS = ("Spring", "Summer", "Fall")
 FILE = re.compile(r"\.(?:pdf|png|jpe?g|webp|xlsx?|docx?|csv)$", re.I)

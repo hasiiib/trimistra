@@ -69,9 +69,11 @@
    "day": 1,
    "slot": 1,
    "check": false,
-   "title": "",
-   "credit": null,
-   "prerequisites": []
+   "title": "Operating Systems and Scripting",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 2217"
+   ]
   },
   {
    "code": "DS 4491",
@@ -148,7 +150,9 @@
    "check": false,
    "title": "Data Wrangling",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 1101"
+   ]
   },
   {
    "code": "DS 4217",
@@ -162,7 +166,9 @@
    "check": false,
    "title": "Data Privacy and Ethics",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 3885"
+   ]
   },
   {
    "code": "ENG 1013",
@@ -177,7 +183,7 @@
    "day": 1,
    "slot": 2,
    "check": false,
-   "title": "English - II",
+   "title": "English II",
    "credit": 3,
    "prerequisites": [
     "ENG 1011"
@@ -264,7 +270,9 @@
    "check": false,
    "title": "Deep Learning",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 4889"
+   ]
   },
   {
    "code": "DS 4889",
@@ -278,7 +286,11 @@
    "check": false,
    "title": "Machine Learning",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "MATH 1151",
+    "MATH 2107",
+    "MATH 2205"
+   ]
   },
   {
    "code": "MATH 2107",
@@ -292,7 +304,9 @@
    "check": false,
    "title": "Linear Algebra",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "MATH 1151"
+   ]
   },
   {
    "code": "SOC 2101",
@@ -321,7 +335,7 @@
    "slot": 3,
    "check": false,
    "title": "Society, Environment and Computing Ethics",
-   "credit": null,
+   "credit": 3,
    "prerequisites": []
   },
   {
@@ -599,7 +613,7 @@
    "day": 3,
    "slot": 3,
    "check": false,
-   "title": "Networks Security",
+   "title": "Network Security",
    "credit": 3,
    "prerequisites": [
     "CSE 4531"
@@ -631,9 +645,11 @@
    "day": 3,
    "slot": 3,
    "check": false,
-   "title": "",
-   "credit": null,
-   "prerequisites": []
+   "title": "Health Informatics",
+   "credit": 3,
+   "prerequisites": [
+    "DS 4891"
+   ]
   },
   {
    "code": "CSE 4327",
@@ -695,7 +711,9 @@
    "check": false,
    "title": "Natural Language Processing",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 4889"
+   ]
   },
   {
    "code": "CSE 1111",
@@ -728,7 +746,7 @@
    "day": 4,
    "slot": 2,
    "check": false,
-   "title": "Data Structures and Algorithms I",
+   "title": "Data Structure and Algorithms I",
    "credit": 3,
    "prerequisites": [
     "CSE 1111"
@@ -774,7 +792,10 @@
    "check": false,
    "title": "Bayesian Statistics",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 1101",
+    "MATH 1151"
+   ]
   },
   {
    "code": "CSE 3711",
@@ -804,8 +825,8 @@
    "day": 4,
    "slot": 3,
    "check": false,
-   "title": "",
-   "credit": null,
+   "title": "Simulation and Modeling",
+   "credit": 3,
    "prerequisites": []
   },
   {
@@ -820,7 +841,10 @@
    "check": false,
    "title": "Advanced Probability and Statistics",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "MATH 2205",
+    "MATH 2107"
+   ]
   },
   {
    "code": "DS 4523",
@@ -834,7 +858,10 @@
    "check": false,
    "title": "Simulation and Modeling",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "MATH 2107",
+    "MATH 2205"
+   ]
   },
   {
    "code": "CSE 3411",
@@ -881,7 +908,9 @@
    "check": false,
    "title": "Advanced Calculus",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "MATH 1151"
+   ]
   },
   {
    "code": "MATH 2201",
@@ -914,7 +943,7 @@
    "day": 5,
    "slot": 2,
    "check": false,
-   "title": "Data Structures and Algorithms II",
+   "title": "Data Structure and Algorithms II",
    "credit": 3,
    "prerequisites": [
     "CSE 2215"
@@ -932,7 +961,10 @@
    "check": false,
    "title": "Fundamentals of Data Science",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 1115",
+    "DS 1116"
+   ]
   },
   {
    "code": "CSE 3421",
@@ -1015,7 +1047,9 @@
    "check": false,
    "title": "Big Data",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "CSE 3521"
+   ]
   },
   {
    "code": "MATH 2183",
@@ -1060,8 +1094,8 @@
    "day": 6,
    "slot": 1,
    "check": false,
-   "title": "",
-   "credit": null,
+   "title": "History of the Emergence of Bangladesh",
+   "credit": 2,
    "prerequisites": []
   },
   {
@@ -1076,7 +1110,9 @@
    "check": false,
    "title": "Data Visualization",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 3885"
+   ]
   },
   {
    "code": "ECO 4101",
@@ -1125,7 +1161,10 @@
    "check": false,
    "title": "Object Oriented Programming for Data Science",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 1501",
+    "DS 1502"
+   ]
   },
   {
    "code": "DS 4825",
@@ -1137,9 +1176,11 @@
    "day": 6,
    "slot": 2,
    "check": false,
-   "title": "",
-   "credit": null,
-   "prerequisites": []
+   "title": "Deep Learning for Computer Vision",
+   "credit": 3,
+   "prerequisites": [
+    "DS 4211"
+   ]
   },
   {
    "code": "CSE 4133",
@@ -1271,7 +1312,9 @@
    "check": false,
    "title": "Marketing Analytics",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 4891"
+   ]
   },
   {
    "code": "DS 4891",
@@ -1285,7 +1328,9 @@
    "check": false,
    "title": "Data Analytics",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 3885"
+   ]
   },
   {
    "code": "CSE 2233",
@@ -1327,7 +1372,7 @@
    "day": 7,
    "slot": 2,
    "check": false,
-   "title": "Generative AI",
+   "title": "Large Language Model and Generative AI",
    "credit": 3,
    "prerequisites": [
     "CSE 4889"
@@ -1345,7 +1390,9 @@
    "check": false,
    "title": "Data Warehousing",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "CSE 3521"
+   ]
   },
   {
    "code": "CSE 4495",
@@ -1375,9 +1422,12 @@
    "day": 7,
    "slot": 3,
    "check": false,
-   "title": "Regression and Time Series Analysis",
+   "title": "Regression and Multivariate Analysis",
    "credit": 3,
-   "prerequisites": []
+   "prerequisites": [
+    "DS 1101",
+    "MATH 1151"
+   ]
   },
   {
    "code": "PHY 2105",
@@ -1476,13 +1526,14 @@
    "code": "CSE 2216",
    "aliases": [],
    "programs": [
-    "BSCSE"
+    "BSCSE",
+    "BSDS"
    ],
    "finalOnly": false,
    "day": null,
    "slot": null,
    "check": false,
-   "title": "Data Structures and Algorithms - I Laboratory",
+   "title": "Data Structure and Algorithms I Laboratory",
    "credit": 1,
    "prerequisites": [
     "CSE 1112"
@@ -1492,13 +1543,14 @@
    "code": "CSE 2218",
    "aliases": [],
    "programs": [
-    "BSCSE"
+    "BSCSE",
+    "BSDS"
    ],
    "finalOnly": false,
    "day": null,
    "slot": null,
    "check": false,
-   "title": "Data Structures and Algorithms - II Laboratory",
+   "title": "Data Structure and Algorithms II Laboratory",
    "credit": 1,
    "prerequisites": [
     "CSE 2216"
@@ -1540,7 +1592,8 @@
    "code": "CSE 3522",
    "aliases": [],
    "programs": [
-    "BSCSE"
+    "BSCSE",
+    "BSDS"
    ],
    "finalOnly": false,
    "day": null,
@@ -1661,6 +1714,99 @@
    "prerequisites": []
   },
   {
+   "code": "DS 1116",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Object Oriented Programming Laboratory for Data Science",
+   "credit": 1,
+   "prerequisites": [
+    "DS 1501",
+    "DS 1502"
+   ]
+  },
+  {
+   "code": "DS 1502",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Programming for Data Science Laboratory",
+   "credit": 1,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 3522",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Data Visualization Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "DS 3885"
+   ]
+  },
+  {
+   "code": "DS 4000A",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Capstone Project - I",
+   "credit": 2,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 4000B",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Capstone Project - II",
+   "credit": 2,
+   "prerequisites": [
+    "DS 4000A"
+   ]
+  },
+  {
+   "code": "DS 4892",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Data Analytics Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "DS 3885"
+   ]
+  },
+  {
    "code": "EEE 2124",
    "aliases": [],
    "programs": [
@@ -1678,7 +1824,8 @@
    "code": "PHY 2106",
    "aliases": [],
    "programs": [
-    "BSCSE"
+    "BSCSE",
+    "BSDS"
    ],
    "finalOnly": false,
    "day": null,
@@ -1699,7 +1846,12 @@
    "title": "BSCSE Course Offering Spring 27",
    "url": "https://cse.uiu.ac.bd/notice/bscse-course-offering-spring-27/",
    "published": "2026-12-15"
+  },
+  {
+   "title": "BSDS Course Offering Spring 27",
+   "url": "https://datascience.uiu.ac.bd/notice/bsds-course-offering-spring-27/",
+   "published": "2026-12-15"
   }
  ],
- "fingerprint": "93fd3454319d2b97"
+ "fingerprint": "d67ff79fb3c70511"
 }

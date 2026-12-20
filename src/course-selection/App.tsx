@@ -14,6 +14,7 @@ import {
 
 const EXAM_NAMES: Record<Exam, string> = { mid: "Mid-term", final: "Final" };
 const list = (items: string[]) => new Intl.ListFormat("en", { type: "conjunction" }).format(items);
+const creditOf = (c: Course) => (c.credit === null ? "Credit not published" : `${c.credit} credit${c.credit === 1 ? "" : "s"}`);
 const load = async (name: string) => {
   const response = await fetch(`/data/${name}.json`, { cache: "no-cache" });
   if (!response.ok) throw new Error(`${name} answered ${response.status}`);
@@ -53,6 +54,7 @@ function Planner({ routine, status }: { routine: ExamRoutine; status: Status }) 
   const toggle = (c: Course) => setPicked((ids) => (ids.includes(idOf(c)) ? ids.filter((id) => id !== idOf(c)) : [...ids, idOf(c)]));
   const programs = [...new Set(routine.courses.flatMap((c) => c.programs))].sort();
   const credits = selected.reduce((sum, c) => sum + (c.credit ?? 0), 0);
+  const unknown = selected.filter((c) => c.credit === null);
 
   const when = (c: Course) => {
     if (c.day === null || c.slot === null) return "No written exam slot";
@@ -64,7 +66,13 @@ function Planner({ routine, status }: { routine: ExamRoutine; status: Status }) 
     <>
       <div className="section-top">
         <span className="eyebrow">COURSE SELECTION</span>
-        <span className="pill">{routine.trimester}</span>
+        <div className="totals">
+          <span className="pill">{routine.trimester}</span>
+          <span className="pill" role="status">
+            Total credit: {credits}
+            {unknown.length > 0 && "+"}
+          </span>
+        </div>
       </div>
       <h2>Check your exam days</h2>
       <p className="muted">
@@ -104,7 +112,7 @@ function Planner({ routine, status }: { routine: ExamRoutine; status: Status }) 
                   <div>
                     <Name course={c} />
                     <small>
-                      {c.programs.join("/")} · {when(c)}
+                      {c.programs.join("/")} · {creditOf(c)} · {when(c)}
                     </small>
                     {clashes.length > 0 && <small className="clash-note">Clashes with {list(clashes.map((s) => s.code))}</small>}
                   </div>
@@ -121,17 +129,22 @@ function Planner({ routine, status }: { routine: ExamRoutine; status: Status }) 
         <section className="panel" aria-labelledby="chosen">
           <div className="panel-title" id="chosen">
             Selected courses{" "}
-            <span className="muted">
-              ({selected.length}
-              {credits > 0 && `, ${credits} credits`})
-            </span>
+            <span className="muted">({selected.length})</span>
           </div>
+          {unknown.length > 0 && (
+            <p className="credit-note">
+              UIU has not published the credit of {list(unknown.map((c) => c.code))}, so the total doesn’t include{" "}
+              {unknown.length === 1 ? "it" : "them"}.
+            </p>
+          )}
           <div className="selected-list">
             {selected.map((c) => (
               <div className="selected-item" key={idOf(c)}>
                 <div>
                   <Name course={c} />
-                  <small>{when(c)}</small>
+                  <small>
+                    {creditOf(c)} · {when(c)}
+                  </small>
                   {c.prerequisites.length > 0 && <small>Prerequisite: {list(c.prerequisites)}</small>}
                   {c.check && <small className="clash-note">This entry was hard to read. Check it in UIU’s notice.</small>}
                 </div>

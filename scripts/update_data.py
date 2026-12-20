@@ -12,10 +12,12 @@ import sys
 import traceback
 from pathlib import Path
 
+from uiu.codes import is_current
+from uiu.courses import read_plans
 from uiu.exams import BadNotice, parse_exam_routine
 from uiu.offering import parse_offering
 from uiu.sections import complete, html_rows, parse_sections, sections_from_rows
-from uiu.site import CSE, MAIN, Term, fetch, fingerprint, notices, uploads
+from uiu.site import CSE, DS, MAIN, Term, fetch, fingerprint, notices, uploads
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "public" / "data"
@@ -80,6 +82,9 @@ def build_exams(term, exam_files, offering_files, catalog, tried):
 
 def combine(courses, offered, catalog, scanned=False):
     """Adds titles, credits and prerequisites, and marks entries to double-check."""
+    if scanned:
+        offered = [corrected(o, {c["code"] for c in courses}, catalog) for o in offered]
+    offered = [o for o in offered if is_current(o["code"])]
     courses = [with_catalog(c, {o["code"] for o in offered}, catalog, scanned) for c in courses]
     disagreements = 0
     for c in courses:
@@ -93,7 +98,7 @@ def combine(courses, offered, catalog, scanned=False):
             c["check"] = False
         details = (same or rows or [{}])[0]
         entry = catalog.get(c["code"], {})
-        c["title"] = entry.get("title") or details.get("title", "")
+        c["title"] = title_of(entry, details)
         c["credit"] = entry.get("credit") or details.get("credit")
         c["prerequisites"] = [p for p in details.get("prerequisites", []) if p != c["code"]]
     if offered and disagreements > max(3, len(courses) // 12):
@@ -114,13 +119,30 @@ def combine(courses, offered, catalog, scanned=False):
             o["code"],
             {
                 "code": o["code"], "aliases": [], "programs": [], "finalOnly": False, "day": None, "slot": None,
-                "check": False, "title": entry.get("title") or o["title"],
+                "check": scanned and not entry, "title": title_of(entry, o),
                 "credit": entry.get("credit") or o["credit"], "prerequisites": o["prerequisites"],
             },
         )  # fmt: skip
         row["programs"] = sorted({*row["programs"], *([o["program"]] if o["program"] else [])})
     courses.sort(key=lambda c: (c["day"], c["slot"], c["code"]))
     return courses + sorted(without.values(), key=lambda c: c["code"])
+
+
+def corrected(offer, timed, catalog):
+    """Repairs a misread code whose title belongs to a code that differs by one digit."""
+    if offer["code"] in catalog or offer["code"] in timed:
+        return offer
+    plain = lambda title: re.sub(r"\W", "", title).lower()  # noqa: E731
+    likely = [k for k, e in catalog.items() if plain(e["title"]) == plain(offer["title"]) != "" and near(k, offer["code"])]
+    return {**offer, "code": likely[0]} if len(likely) == 1 else offer
+
+
+def title_of(entry, offer):
+    """The known title, or the offering's when it names this trimester's special topic."""
+    known, offered = entry.get("title", ""), offer.get("title", "")
+    if known.startswith("Special Topic") and offered.startswith(known):
+        return offered
+    return known or offered
 
 
 def with_catalog(course, offered, catalog, scanned):
@@ -150,6 +172,15 @@ def near(a, b):
     return len(a) == len(b) and sum(x != y for x, y in zip(a, b)) == 1
 
 
+def with_credits(exams, catalog):
+    """Fills in the titles and credits UIU has published or changed since the routine came out."""
+    courses = []
+    for c in exams["courses"]:
+        entry = catalog.get(c["code"], {})
+        courses.append({**c, "title": title_of(entry, c), "credit": entry.get("credit") or c["credit"]})
+    return {**exams, "courses": courses}
+
+
 def update_exams(found, old, status, catalog):
     exam = [n for n in found if re.search(r"exam\w*[\s_-]*(routine|template)", n.title, re.I) and n.files]
     if not exam:
@@ -157,10 +188,11 @@ def update_exams(found, old, status, catalog):
     term = max(n.term for n in exam)
     if old and term < term_of(old):
         return old
-    notice = next(n for n in exam if n.term == term)  # the newest, which is the revised one
+    # The newest, which is the revised one. The Data Science site repeats the CSE department's notice.
+    notice = min((n for n in exam if n.term == term), key=lambda n: n.url.startswith(DS))
     offerings = [n for n in found if n.term == term and is_offering(n)]
     files = [fetch(u) for u in notice.files]
-    offering_files = [fetch(u) for n in offerings for u in n.files]
+    offering_files = list(dict.fromkeys(fetch(u) for n in offerings for u in n.files))
     mark = fingerprint(str(READER), *files, *offering_files)
     if old and old["fingerprint"] == mark and term == term_of(old):
         return old
@@ -187,7 +219,7 @@ def section_candidates(found):
     """Everything that may hold a section list, the most useful first."""
     routines = [n for n in found if re.search(r"class[\s_-]*routine|section[\s_-]*(list|offer)", n.title, re.I)]
     files = []
-    for site, word in ((CSE, "routine"), (CSE, "offering"), (CSE, "section"), (MAIN, "section"), (MAIN, "class-routine")):
+    for site, word in ((CSE, "routine"), (CSE, "offering"), (CSE, "section"), (DS, "routine"), (DS, "section"), (MAIN, "section"), (MAIN, "class-routine")):
         files += uploads(site, word)
     listed = {u for n in found for u in n.files}
     files = [
@@ -262,6 +294,17 @@ def sections_file(term, sections, warnings, mark, source, catalog):
     }
 
 
+def learn_plans(catalog, plans):
+    """UIU's own course list decides titles and credits; other notices only fill the gaps."""
+    for code, course in plans.items():
+        entry = catalog.setdefault(code, {"programs": [], "aliases": []})
+        if not (course["title"].startswith("Special Topic") and entry.get("title", "").startswith(course["title"])):
+            entry["title"] = course["title"]
+        entry["credit"] = course["credit"]
+        entry["programs"] = sorted({*entry["programs"], *course["programs"]})
+    return dict(sorted(catalog.items()))
+
+
 def learn(catalog, sections):
     """Remembers titles and credits, so later notices can be completed and checked."""
     for s in sections:
@@ -296,10 +339,14 @@ def main():
     status = load(DATA / "status.json", {})
     before = json.dumps(status, sort_keys=True)
     status = {"upcoming": None, "checked": None, "problems": {}, "tried": {}, **status}
-    catalog = load(CATALOG, {})
+    known_catalog = load(CATALOG, {})
+    plans, unreadable = read_plans()
+    for url in unreadable:
+        print(f"::warning::The course list at {url} could not be read; earlier titles and credits stay.")
+    catalog = learn_plans(load(CATALOG, {}), plans)
     old_exams, old_sections = load(DATA / "exams.json"), load(DATA / "sections.json")
 
-    found = [n for n in notices(CSE) if not OTHER_PROGRAMS.search(n.title)]
+    found = [n for n in notices(CSE) + notices(DS) if not OTHER_PROGRAMS.search(n.title)]
     relevant = [n for n in found if is_offering(n) or re.search(r"exam\w*[\s_-]*(routine|template)|class[\s_-]*routine", n.title, re.I)]
     # A notice cannot be for a trimester more than a year away; that is a typing mistake.
     terms = [n.term for n in relevant if n.term.year <= today.year + 1]
@@ -313,12 +360,17 @@ def main():
 
     exams = update_exams([n for n in found if n.term <= upcoming], old_exams, status, catalog)
     sections = update_sections(found, old_sections, status, catalog, upcoming)
+    if sections != old_sections:
+        catalog = learn_plans(learn(catalog, sections["sections"]), plans)
+    if exams:
+        exams = with_credits(exams, catalog)
     changed = exams != old_exams or sections != old_sections
     if exams != old_exams:
         save(DATA / "exams.json", exams)
     if sections != old_sections:
         save(DATA / "sections.json", sections)
-        save(CATALOG, learn(catalog, sections["sections"]))
+    if catalog != known_catalog:
+        save(CATALOG, catalog)
 
     is_new = status.pop("new", False)
     changed = changed or json.dumps({**status, "checked": None}, sort_keys=True) != json.dumps(

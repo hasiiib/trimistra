@@ -31,3 +31,5 @@
   .toolbar { flex-wrap: wrap; }
   .toolbar .search, .toolbar select { flex: 1 1 100%; }
 }
+.totals { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.credit-note { margin: 0 0 12px; color: #b3261e; font-size: 13px; line-height: 1.5; }
