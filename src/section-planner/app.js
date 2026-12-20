@@ -2,20 +2,20 @@ import './style.css';
 import {availability,sourceLink} from './availability.js';
 
 const $=id=>document.getElementById(id),days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
-let sections=[],selected=new Map(),routines=[],warnings=[],controller=null,shown=0,step=0,completed=false,conditionalUsed=false,facultyPrefs=new Map(),displayedRoutines=[];
+let sections=[],selected=new Map(),routines=[],controller=null,shown=0,step=0,completed=false,conditionalUsed=false,facultyPrefs=new Map(),displayedRoutines=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const identity=s=>s.program+'|'+s.code;
 const conditional=s=>/if\s+required/i.test((s.notes||'')+' '+s.section);
 const time=n=>{let h=Math.floor(n/60),m=n%60;return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 function view(id){step={courses:1,results:2}[id];for(const x of document.querySelectorAll('.view'))x.hidden=x.id!==id;$('progressHeader').hidden=!step;if(step){$('trackFill').style.width=step/2*100+'%';for(const e of document.querySelectorAll('[data-step]'))e.classList.toggle('active',+e.dataset.step<=step)}window.scrollTo({top:0,behavior:'smooth'})}
 function modal(title,content){$('modalTitle').textContent=title;$('modalContent').replaceChildren();if(typeof content==='string')$('modalContent').textContent=content;else $('modalContent').append(content);$('modal').hidden=false}
-function alertUser(message){modal('Please check your file',message)}
+function alertUser(message){modal('Something went wrong',message)}
 $('modalClose').onclick=()=>{$('modal').hidden=true};$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').hidden=true};
 async function loadOfferings(){
  try{
   const {data,soon}=await availability();
   if(soon){$('courses').classList.add('waiting');$('termBadge').textContent=soon.trimester;notice(soon.title,soon.text,soon.source);return false}
-  sections=data.sections;warnings=data.warnings||[];
+  sections=data.sections;
   $('termBadge').textContent=data.trimester||'Available offerings';
   const programs=[...new Set(sections.map(s=>s.program).filter(Boolean))].sort();
   $('programFilter').innerHTML='<option value="All">All programs</option>'+programs.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');

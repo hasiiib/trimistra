@@ -2,7 +2,7 @@
 import re
 
 from .codes import PREFIXES, find_codes, is_current
-from .scan import clean, read_document, rows_of, vote
+from .scan import clean, read_document, vote
 
 TIME = re.compile(r"(\d{1,2})[:.](\d{2})\s*(?:AM|PM)?\s*[-–—]+\s*(\d{1,2})[:.](\d{2})\s*(AM|PM)", re.I)
 # "(BSCSE/BSDS)", allowing for the ways OCR breaks it, such as (8SCSE/BSCS).

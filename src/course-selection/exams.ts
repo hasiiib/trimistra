@@ -20,7 +20,7 @@ export interface Time {
   end: number;
 }
 
-export interface Source {
+interface Source {
   title: string;
   url: string;
   published: string;
