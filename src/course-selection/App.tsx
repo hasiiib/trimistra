@@ -66,13 +66,7 @@ function Planner({ routine, status }: { routine: ExamRoutine; status: Status }) 
     <>
       <div className="section-top">
         <span className="eyebrow">COURSE SELECTION</span>
-        <div className="totals">
-          <span className="pill">{routine.trimester}</span>
-          <span className="pill" role="status">
-            Total credit: {credits}
-            {unknown.length > 0 && "+"}
-          </span>
-        </div>
+        <span className="pill">{routine.trimester}</span>
       </div>
       <h2>Check your exam days</h2>
       <p className="muted">
@@ -127,9 +121,14 @@ function Planner({ routine, status }: { routine: ExamRoutine; status: Status }) 
         </section>
 
         <section className="panel" aria-labelledby="chosen">
-          <div className="panel-title" id="chosen">
-            Selected courses{" "}
-            <span className="muted">({selected.length})</span>
+          <div className="panel-title with-total">
+            <span id="chosen">
+              Selected courses <span className="muted">({selected.length})</span>
+            </span>
+            <span className="pill" role="status">
+              Total credit: {credits}
+              {unknown.length > 0 && "+"}
+            </span>
           </div>
           {unknown.length > 0 && (
             <p className="credit-note">

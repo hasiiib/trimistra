@@ -31,5 +31,6 @@
   .toolbar { flex-wrap: wrap; }
   .toolbar .search, .toolbar select { flex: 1 1 100%; }
 }
-.totals { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+/* The negative margin keeps both panels' lists level. */
+.panel .with-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: -6px 10px; }
 .credit-note { margin: 0 0 12px; color: #b3261e; font-size: 13px; line-height: 1.5; }
