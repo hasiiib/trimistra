@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Section Planner</title>
+    <meta name="description" content="Find the right sections and build a class routine without conflicts. For CSE and Data Science at UIU." />
+    <meta name="theme-color" content="#f47721" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+<div id="app"><header id="progressHeader" hidden><div class="steps"><span data-step="1">Select courses</span><span data-step="2">Class routines</span></div><div class="track"><div id="trackFill"></div></div></header>
+<main>
+<div id="notice" class="notice" role="status" hidden></div>
+<section id="courses" class="view" hidden><div class="section-top"><span class="eyebrow">STEP 01 / 02</span><span id="termBadge" class="pill"></span></div><h2>Choose your courses</h2><p class="muted">Select courses from any available program. Each selected course keeps all its sections.</p><div class="toolbar"><input id="search" class="search" placeholder="Search by course code or title..."><select id="programFilter" aria-label="Filter by program"><option value="All">All programs</option></select></div><div class="course-layout"><div class="panel"><div class="panel-title">Available courses <span id="availableCount" class="muted"></span></div><div id="courseList" class="course-list"></div></div><div class="panel"><div class="panel-title">Selected courses <span id="selectedCount" class="muted"></span></div><div id="selectedList" class="selected-list"></div></div></div><div id="generatePanel" class="generation" hidden><div class="spinner"></div><span id="generateText">Generating routines...</span><div class="track"><div id="generateFill"></div></div><button id="cancel" class="secondary">Cancel</button></div><div class="nav"><button id="courseBack" class="secondary">← Back</button><button id="generate" class="primary">Generate Routines →</button></div></section>
+<section id="results" class="view" hidden><div class="section-top"><span class="eyebrow">STEP 02 / 02</span><div class="actions"><button id="compare" class="secondary small">⇄ Compare</button><button id="newSelection" class="secondary small">← Courses</button></div></div><h2>Class Routines <span id="resultCount" class="count"></span></h2><p id="resultStatus" class="muted"></p>
+<div class="routine-filters" aria-label="Routine filters">
+  <div class="filter-heading"><strong>Filter routines</strong><span class="muted">Choose multiple class-day options</span></div>
+  <div class="day-filter" id="dayFilters" role="group" aria-label="Class days per week">
+    <label class="filter-pill"><input type="checkbox" id="dayAll" checked> All days</label>
+    <label class="filter-pill"><input type="checkbox" class="dayChoice" value="1"> 1 day</label>
+    <label class="filter-pill"><input type="checkbox" class="dayChoice" value="2"> 2 days</label>
+    <label class="filter-pill"><input type="checkbox" class="dayChoice" value="3"> 3 days</label>
+    <label class="filter-pill"><input type="checkbox" class="dayChoice" value="4"> 4 days</label>
+    <label class="filter-pill"><input type="checkbox" class="dayChoice" value="5"> 5 days</label>
+  </div>
+  <div class="filter-bottom">
+    <label class="filter-pill"><input id="preferredOnly" type="checkbox"> Preferred faculty only</label>
+    <label class="sort-label" for="timeSort">Sort by <select id="timeSort"><option value="default">Default</option><option value="morning">Morning classes first</option><option value="noon">Noon classes first</option></select></label>
+  </div>
+  <p id="filterFeedback" class="filter-feedback" aria-live="polite"></p>
+</div>
+<div id="routines" class="routines"></div><div id="moreZone"><button id="more" class="secondary" hidden>Show more routines ↓</button></div></section>
+</main></div>
+<div id="modal" class="modal" hidden><div class="dialog"><div class="dialog-top"><h3 id="modalTitle"></h3><button id="modalClose" class="close">✕</button></div><div id="modalContent" class="modal-content"></div></div></div>
+<noscript>This page needs JavaScript turned on.</noscript>
+<script type="module" src="/src/section-planner/app.js"></script>
+  </body>
+</html>

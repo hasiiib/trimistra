@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trimistra: plan your UIU trimester</title>
+    <meta name="description" content="Plan your UIU trimester: class sections, exam days and tuition fee. For CSE and Data Science students. Unofficial." />
+    <meta name="theme-color" content="#f47721" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/home/home.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="welcome">
+        <div class="hero-label">YOUR TRIMESTER, SIMPLIFIED</div>
+        <h1>Trimistra</h1>
+        <p>Choose what you want to plan.</p>
+        <nav class="tools" aria-label="Tools">
+          <a href="/course-selection/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" /></svg>
+            <strong>Course Selection</strong>
+            <span>See each course’s exam day and time slot, and avoid exam clashes.</span>
+          </a>
+          <a href="/section-planner/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3" /></svg>
+            <strong>Section Planner</strong>
+            <span>Find the right sections and build a class routine without conflicts.</span>
+          </a>
+          <a href="/tuition-calculator/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" /></svg>
+            <strong>Tuition Fee Calculator</strong>
+            <span>Work out your fee and how much to pay by each installment deadline.</span>
+          </a>
+        </nav>
+        <small>Course Selection and Section Planner cover CSE and Data Science. Not an official UIU website.</small>
+      </main>
+    </div>
+    <dialog id="soon" aria-labelledby="soonTitle" aria-describedby="soonText">
+      <div>
+        <span class="eyebrow">SECTION PLANNER</span>
+        <h2 id="soonTitle">Coming soon</h2>
+        <p id="soonText"></p>
+        <button type="button" id="soonClose" class="primary">OK</button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/home/main.js"></script>
+  </body>
+</html>

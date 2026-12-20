@@ -1,0 +1,63 @@
+name: Update UIU data
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # every day, 8:17 in Dhaka
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: Install the readers
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy tesseract-ocr
+          pip install -q -r requirements.txt
+      - name: Read exam routines and section lists
+        id: notices
+        continue-on-error: true
+        run: python scripts/update_data.py
+      - name: Read tuition rules and installment dates
+        id: fees
+        continue-on-error: true
+        run: node scripts/update-fees.mjs
+      - name: Look for changes
+        id: diff
+        run: |
+          git add public/data scripts/catalog.json src/tuition/lib/uiu.json
+          git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Test and build
+        if: steps.diff.outputs.changed
+        run: |
+          python -m pytest -q tests
+          npm ci
+          npm test
+          npm run build
+      - name: Publish
+        if: steps.diff.outputs.changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update UIU data"
+          git pull --rebase
+          git push
+      - name: Report what needs a person
+        if: steps.notices.outcome == 'failure' || steps.fees.outcome == 'failure' || steps.notices.outputs.unreadable
+        run: |
+          echo "::error::Something on UIU's website could not be read. The steps above say what. The site keeps its earlier data."
+          exit 1

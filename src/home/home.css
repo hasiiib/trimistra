@@ -1,0 +1,46 @@
+@import "../section-planner/style.css";
+
+/* The three tools, where the planner's round START button used to be. */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: min(1020px, 100%);
+  margin: 56px 0 34px;
+}
+.tools a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 24px 30px;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(145deg, #d95f14, #c04f0b);
+  border: 8px solid #ffe4d2;
+  border-radius: 34px;
+  box-shadow: 0 24px 58px #ed7d3133;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.tools a:hover { transform: translateY(-5px); box-shadow: 0 28px 70px #eb773960; }
+.tools a:focus-visible { outline: 3px solid #a8531a; outline-offset: 3px; }
+.tools svg { width: 46px; height: 46px; margin-bottom: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tools strong { font: 800 21px/1.25 "Manrope Variable", sans-serif; }
+.tools span { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
+.welcome small { font-size: 13px; line-height: 1.5; color: #667284; }
+.welcome p a { color: #c45c17; }
+
+#soon { width: min(440px, calc(100% - 40px)); padding: 0; color: var(--dark); background: white; border: 0; border-radius: 20px; box-shadow: 0 30px 80px #14243855; }
+#soon::backdrop { background: #18253688; }
+#soon > div { padding: 30px 28px; text-align: center; }
+#soon p { margin: 0 0 22px; line-height: 1.6; }
+#soon p a { color: #a8480c; }
+
+@media (max-width: 790px) {
+  .welcome { padding: 20px 0; }
+  .tools { grid-template-columns: 1fr; gap: 14px; margin: 34px 0 26px; }
+  .tools a { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; padding: 20px; text-align: left; border-width: 6px; border-radius: 26px; }
+  .tools svg { grid-row: span 2; width: 38px; height: 38px; margin: 0; align-self: center; }
+  .tools strong { font-size: 18px; }
+  .tools span { margin-top: 4px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .tools a, .tools a:hover { transition: none; transform: none; } }

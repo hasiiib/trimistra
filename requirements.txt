@@ -1,0 +1,7 @@
+numpy
+opencv-python-headless
+openpyxl
+pymupdf
+pytest
+python-docx
+xlrd

@@ -1,0 +1,1705 @@
+{
+ "trimester": "Spring 2027",
+ "days": 7,
+ "slots": {
+  "mid": [
+   {
+    "start": 540,
+    "end": 660
+   },
+   {
+    "start": 705,
+    "end": 825
+   },
+   {
+    "start": 870,
+    "end": 990
+   }
+  ],
+  "final": [
+   {
+    "start": 540,
+    "end": 660
+   },
+   {
+    "start": 705,
+    "end": 825
+   },
+   {
+    "start": 870,
+    "end": 990
+   }
+  ]
+ },
+ "fridaySlots": [
+  {
+   "start": 510,
+   "end": 630
+  },
+  {
+   "start": 660,
+   "end": 780
+  },
+  null
+ ],
+ "courses": [
+  {
+   "code": "CSE 4509",
+   "aliases": [
+    "CSI 309"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 1,
+   "check": false,
+   "title": "Operating Systems",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4511",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 1,
+   "check": false,
+   "title": "",
+   "credit": null,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 4491",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 1,
+   "check": false,
+   "title": "Machine Learning Systems Design",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "ENG 1011",
+   "aliases": [
+    "ENG 101"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 1,
+   "check": false,
+   "title": "English I",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "GED 1005",
+   "aliases": [],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": true,
+   "day": 1,
+   "slot": 1,
+   "check": false,
+   "title": "AI Literacy and Prompt Engineering",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "IPE 3401",
+   "aliases": [
+    "IPE 401"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 1,
+   "check": false,
+   "title": "Industrial and Operational Management",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 3885",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 2,
+   "check": false,
+   "title": "Data Wrangling",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 4217",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 2,
+   "check": false,
+   "title": "Data Privacy and Ethics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "ENG 1013",
+   "aliases": [
+    "ENG 103"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 2,
+   "check": false,
+   "title": "English - II",
+   "credit": 3,
+   "prerequisites": [
+    "ENG 1011"
+   ]
+  },
+  {
+   "code": "CSE 3313",
+   "aliases": [
+    "CSE 313"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Computer Architecture",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 1325"
+   ]
+  },
+  {
+   "code": "CSE 4125",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": true,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Ethical Hacking and Network Defense",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4531"
+   ]
+  },
+  {
+   "code": "CSE 4813",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Deep Learning",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4889"
+   ]
+  },
+  {
+   "code": "CSE 4889",
+   "aliases": [
+    "CSE 489"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Machine Learning",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3811",
+    "CSE 3812"
+   ]
+  },
+  {
+   "code": "DS 4211",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Deep Learning",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 4889",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Machine Learning",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "MATH 2107",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Linear Algebra",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "SOC 2101",
+   "aliases": [
+    "SOC 101"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Society, Environment and Engineering Ethics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "SOC 2102",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 1,
+   "slot": 3,
+   "check": false,
+   "title": "Society, Environment and Computing Ethics",
+   "credit": null,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 3521",
+   "aliases": [
+    "CSI 221"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 2,
+   "slot": 1,
+   "check": false,
+   "title": "Database Management Systems",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 2215"
+   ]
+  },
+  {
+   "code": "CSE 4121",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 2,
+   "slot": 1,
+   "check": false,
+   "title": "Security Monitoring",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4531"
+   ]
+  },
+  {
+   "code": "CSE 4379",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 2,
+   "slot": 1,
+   "check": false,
+   "title": "Real-time Embedded Systems",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4325"
+   ]
+  },
+  {
+   "code": "CSE 4325",
+   "aliases": [
+    "CSE 425"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 2,
+   "slot": 2,
+   "check": false,
+   "title": "Microprocessors and Microcontrollers",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3313"
+   ]
+  },
+  {
+   "code": "MATH 1151",
+   "aliases": [
+    "MATH 151"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 2,
+   "slot": 2,
+   "check": false,
+   "title": "Fundamental Calculus",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "ACT 2111",
+   "aliases": [
+    "ACT 111"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 2,
+   "slot": 3,
+   "check": false,
+   "title": "Financial and Managerial Accounting",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "MATH 2205",
+   "aliases": [
+    "STAT 205"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 2,
+   "slot": 3,
+   "check": false,
+   "title": "Probability and Statistics",
+   "credit": 3,
+   "prerequisites": [
+    "MATH 1151"
+   ]
+  },
+  {
+   "code": "CSE 3811",
+   "aliases": [
+    "CSI 341"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 1,
+   "check": false,
+   "title": "Artificial Intelligence",
+   "credit": 3,
+   "prerequisites": [
+    "MATH 2205",
+    "CSE 2217"
+   ]
+  },
+  {
+   "code": "CSE 4451",
+   "aliases": [
+    "CSE 451"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": true,
+   "day": 3,
+   "slot": 1,
+   "check": false,
+   "title": "Human Computer Interaction",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 4123",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": true,
+   "day": 3,
+   "slot": 1,
+   "check": false,
+   "title": "Human Computer Interaction",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 2213",
+   "aliases": [
+    "CSI 219"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 2,
+   "check": false,
+   "title": "Discrete Mathematics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "PMG 4101",
+   "aliases": [
+    "CSE 469"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 2,
+   "check": false,
+   "title": "Project Management",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3411"
+   ]
+  },
+  {
+   "code": "TEC 2499",
+   "aliases": [],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": true,
+   "day": 3,
+   "slot": 2,
+   "check": false,
+   "title": "Technology Entrepreneurship",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "BIO 3105",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 3,
+   "check": false,
+   "title": "Biology for Engineers",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "BIO 3107",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 3,
+   "check": false,
+   "title": "Biology",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 1325",
+   "aliases": [
+    "CSE 225"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 3,
+   "check": false,
+   "title": "Digital Logic Design",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4777",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 3,
+   "check": false,
+   "title": "Networks Security",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4531"
+   ]
+  },
+  {
+   "code": "CSE 4949",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 3,
+   "check": false,
+   "title": "IT Audit: Concepts and Practice",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3421"
+   ]
+  },
+  {
+   "code": "DS 4119",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 3,
+   "slot": 3,
+   "check": false,
+   "title": "",
+   "credit": null,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4327",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 1,
+   "check": false,
+   "title": "VLSI Design",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4811",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": true,
+   "day": 4,
+   "slot": 1,
+   "check": false,
+   "title": "Natural Language Processing",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4889"
+   ]
+  },
+  {
+   "code": "CSE 4883",
+   "aliases": [
+    "CSI 483"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 1,
+   "check": false,
+   "title": "Digital Image Processing",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4889"
+   ]
+  },
+  {
+   "code": "DS 4213",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": true,
+   "day": 4,
+   "slot": 1,
+   "check": false,
+   "title": "Natural Language Processing",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 1111",
+   "aliases": [
+    "CSI 121"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 2,
+   "check": false,
+   "title": "Structured Programming Language",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 1110"
+   ]
+  },
+  {
+   "code": "CSE 2215",
+   "aliases": [
+    "CSI 217"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 2,
+   "check": false,
+   "title": "Data Structures and Algorithms I",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 1111"
+   ]
+  },
+  {
+   "code": "CSE 4435",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 2,
+   "check": false,
+   "title": "Software Architecture",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 1501",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 2,
+   "check": false,
+   "title": "Programming for Data Science",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 2251",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 2,
+   "check": false,
+   "title": "Bayesian Statistics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 3711",
+   "aliases": [
+    "CSE 323"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 3,
+   "check": false,
+   "title": "Computer Networks",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 2217"
+   ]
+  },
+  {
+   "code": "CSE 4523",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 3,
+   "check": false,
+   "title": "",
+   "credit": null,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 3101",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 3,
+   "check": false,
+   "title": "Advanced Probability and Statistics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 4523",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 4,
+   "slot": 3,
+   "check": false,
+   "title": "Simulation and Modeling",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 3411",
+   "aliases": [
+    "CSI 311"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 1,
+   "check": false,
+   "title": "System Analysis and Design",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3521"
+   ]
+  },
+  {
+   "code": "EEE 4261",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": true,
+   "day": 5,
+   "slot": 1,
+   "check": false,
+   "title": "Green Computing",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "MATH 1153",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 1,
+   "check": false,
+   "title": "Advanced Calculus",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "MATH 2201",
+   "aliases": [
+    "MATH 201"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 1,
+   "check": false,
+   "title": "Coordinate Geometry and Vector Analysis",
+   "credit": 3,
+   "prerequisites": [
+    "MATH 1151"
+   ]
+  },
+  {
+   "code": "CSE 2217",
+   "aliases": [
+    "CSI 227"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 2,
+   "check": false,
+   "title": "Data Structures and Algorithms II",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 2215"
+   ]
+  },
+  {
+   "code": "DS 1101",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 2,
+   "check": false,
+   "title": "Fundamentals of Data Science",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 3421",
+   "aliases": [
+    "CSI 321"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 3,
+   "check": false,
+   "title": "Software Engineering",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3411"
+   ]
+  },
+  {
+   "code": "CSE 4337",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 3,
+   "check": false,
+   "title": "Robotics",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4325"
+   ]
+  },
+  {
+   "code": "CSE 4587",
+   "aliases": [],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": true,
+   "day": 5,
+   "slot": 3,
+   "check": false,
+   "title": "Cloud Computing",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4509",
+    "CSE 3711"
+   ]
+  },
+  {
+   "code": "CSE 4817",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 3,
+   "check": false,
+   "title": "Big Data Analytics",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4889"
+   ]
+  },
+  {
+   "code": "DS 4817",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 3,
+   "check": false,
+   "title": "Big Data",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "MATH 2183",
+   "aliases": [
+    "MATH 183"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 5,
+   "slot": 3,
+   "check": false,
+   "title": "Calculus and Linear Algebra",
+   "credit": 3,
+   "prerequisites": [
+    "MATH 1151"
+   ]
+  },
+  {
+   "code": "BDS 1201",
+   "aliases": [],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 1,
+   "check": false,
+   "title": "History of the Emergence of Bangladesh",
+   "credit": 2,
+   "prerequisites": []
+  },
+  {
+   "code": "BDS 1202",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 1,
+   "check": false,
+   "title": "",
+   "credit": null,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 3521",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 1,
+   "check": false,
+   "title": "Data Visualization",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "ECO 4101",
+   "aliases": [
+    "ECO 213"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 1,
+   "check": false,
+   "title": "Economics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 1115",
+   "aliases": [
+    "CSI 211"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 2,
+   "check": false,
+   "title": "Object Oriented Programming",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 2215"
+   ]
+  },
+  {
+   "code": "DS 1115",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 2,
+   "check": false,
+   "title": "Object Oriented Programming for Data Science",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 4825",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 2,
+   "check": false,
+   "title": "",
+   "credit": null,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4133",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 3,
+   "check": false,
+   "title": "Business Intelligence",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3411"
+   ]
+  },
+  {
+   "code": "CSE 4181",
+   "aliases": [
+    "CSE 481"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": true,
+   "day": 6,
+   "slot": 3,
+   "check": false,
+   "title": "Mobile Application Development",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4165"
+   ]
+  },
+  {
+   "code": "CSE 4531",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": true,
+   "day": 6,
+   "slot": 3,
+   "check": false,
+   "title": "Computer Security",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3711",
+    "CSE 4509"
+   ]
+  },
+  {
+   "code": "DS 3120",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": true,
+   "day": 6,
+   "slot": 3,
+   "check": false,
+   "title": "Technical Report Writing and Presentation",
+   "credit": 2,
+   "prerequisites": []
+  },
+  {
+   "code": "EEE 2113",
+   "aliases": [
+    "CSE 113"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 3,
+   "check": false,
+   "title": "Electrical Circuits",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "EEE 2123",
+   "aliases": [
+    "CSE 123"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 6,
+   "slot": 3,
+   "check": false,
+   "title": "Electronics",
+   "credit": 3,
+   "prerequisites": [
+    "EEE 2113"
+   ]
+  },
+  {
+   "code": "CSE 4165",
+   "aliases": [
+    "CSE 465"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 7,
+   "slot": 1,
+   "check": false,
+   "title": "Web Programming",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 1115",
+    "CSE 1116"
+   ]
+  },
+  {
+   "code": "DS 4115",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": true,
+   "day": 7,
+   "slot": 1,
+   "check": false,
+   "title": "Marketing Analytics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "DS 4891",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 7,
+   "slot": 1,
+   "check": false,
+   "title": "Data Analytics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 2233",
+   "aliases": [
+    "CSI 233"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 7,
+   "slot": 2,
+   "check": false,
+   "title": "Theory of Computation",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4399",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 7,
+   "slot": 2,
+   "check": false,
+   "title": "Special Topics - Embedded Machine Learning",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4815",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": 7,
+   "slot": 2,
+   "check": false,
+   "title": "Generative AI",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 4889"
+   ]
+  },
+  {
+   "code": "DS 4229",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 7,
+   "slot": 2,
+   "check": false,
+   "title": "Data Warehousing",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4495",
+   "aliases": [
+    "CSE 495"
+   ],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": true,
+   "day": 7,
+   "slot": 3,
+   "check": false,
+   "title": "Software Testing and Quality Assurance",
+   "credit": 3,
+   "prerequisites": [
+    "CSE 3421"
+   ]
+  },
+  {
+   "code": "DS 3881",
+   "aliases": [],
+   "programs": [
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 7,
+   "slot": 3,
+   "check": false,
+   "title": "Regression and Time Series Analysis",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "PHY 2105",
+   "aliases": [
+    "PHY 105"
+   ],
+   "programs": [
+    "BSCSE",
+    "BSDS"
+   ],
+   "finalOnly": false,
+   "day": 7,
+   "slot": 3,
+   "check": false,
+   "title": "Physics",
+   "credit": 3,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 1110",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Introduction to Computer Systems",
+   "credit": 1,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 1112",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Structured Programming Language Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "CSE 1110"
+   ]
+  },
+  {
+   "code": "CSE 1116",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Object Oriented Programming Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "CSE 2216"
+   ]
+  },
+  {
+   "code": "CSE 1326",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Digital Logic Design Laboratory",
+   "credit": 1,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 2118",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Advanced Object Oriented Programming Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "CSE 1116"
+   ]
+  },
+  {
+   "code": "CSE 2216",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Data Structures and Algorithms - I Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "CSE 1112"
+   ]
+  },
+  {
+   "code": "CSE 2218",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Data Structures and Algorithms - II Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "CSE 2216"
+   ]
+  },
+  {
+   "code": "CSE 3412",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "System Analysis and Design Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "CSE 3522"
+   ]
+  },
+  {
+   "code": "CSE 3422",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Software Engineering Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "CSE 3412"
+   ]
+  },
+  {
+   "code": "CSE 3522",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Database Management Systems Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "CSE 2216"
+   ]
+  },
+  {
+   "code": "CSE 3712",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Computer Networks Laboratory",
+   "credit": 1,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 3812",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Artificial Intelligence Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "MATH 2205",
+    "CSE 2218"
+   ]
+  },
+  {
+   "code": "CSE 4000A",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Final Year Design Project - I",
+   "credit": 2,
+   "prerequisites": []
+  },
+  {
+   "code": "CSE 4000B",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Final Year Design Project - II",
+   "credit": 2,
+   "prerequisites": [
+    "CSE 4000A"
+   ]
+  },
+  {
+   "code": "CSE 4000C",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Final Year Design Project - III",
+   "credit": 2,
+   "prerequisites": [
+    "CSE 4000A",
+    "CSE 4000B"
+   ]
+  },
+  {
+   "code": "CSE 4326",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Microprocessors and Microcontrollers Laboratory",
+   "credit": 1,
+   "prerequisites": [
+    "EEE 2124"
+   ]
+  },
+  {
+   "code": "CSE 4510",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Operating Systems Laboratory",
+   "credit": 1,
+   "prerequisites": []
+  },
+  {
+   "code": "EEE 2124",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Electronics Laboratory",
+   "credit": 1,
+   "prerequisites": []
+  },
+  {
+   "code": "PHY 2106",
+   "aliases": [],
+   "programs": [
+    "BSCSE"
+   ],
+   "finalOnly": false,
+   "day": null,
+   "slot": null,
+   "check": false,
+   "title": "Physics Laboratory",
+   "credit": 1,
+   "prerequisites": []
+  }
+ ],
+ "source": {
+  "title": "Exam Routine Spring 2027",
+  "url": "https://cse.uiu.ac.bd/notice/exam-routine-spring-2027/",
+  "published": "2026-12-15"
+ },
+ "offerings": [
+  {
+   "title": "BSCSE Course Offering Spring 27",
+   "url": "https://cse.uiu.ac.bd/notice/bscse-course-offering-spring-27/",
+   "published": "2026-12-15"
+  }
+ ],
+ "fingerprint": "93fd3454319d2b97"
+}

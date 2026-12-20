@@ -1,0 +1,1057 @@
+{
+ "ACT 2111": {
+  "title": "Financial and Managerial Accounting",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "ACT 111"
+  ]
+ },
+ "BDS 1201": {
+  "title": "History of the Emergence of Bangladesh",
+  "credit": 2,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "BDS 1202": {
+  "title": "",
+  "credit": null,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "BIO 3105": {
+  "title": "Biology for Engineers",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "BIO 3107": {
+  "title": "Biology",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "CSE 1110": {
+  "title": "Introduction to Computer Systems",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 1111": {
+  "title": "Structured Programming Language",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSI 121"
+  ]
+ },
+ "CSE 1112": {
+  "title": "Structured Programming Language Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 1115": {
+  "title": "Object Oriented Programming",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSI 211"
+  ]
+ },
+ "CSE 1116": {
+  "title": "Object Oriented Programming Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 1325": {
+  "title": "Digital Logic Design",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 225"
+  ]
+ },
+ "CSE 1326": {
+  "title": "Digital Logic Design Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 2118": {
+  "title": "Advanced Object Oriented Programming Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 2213": {
+  "title": "Discrete Mathematics",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "CSI 219"
+  ]
+ },
+ "CSE 2215": {
+  "title": "Data Structures and Algorithms I",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "CSI 217"
+  ]
+ },
+ "CSE 2216": {
+  "title": "Data Structures and Algorithms - I Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "CSE 2217": {
+  "title": "Data Structures and Algorithms II",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "CSI 227"
+  ]
+ },
+ "CSE 2218": {
+  "title": "Data Structures and Algorithms - II Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "CSE 2233": {
+  "title": "Theory of Computation",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSI 233"
+  ]
+ },
+ "CSE 3313": {
+  "title": "Computer Architecture",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 313"
+  ]
+ },
+ "CSE 3411": {
+  "title": "System Analysis and Design",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "CSI 311"
+  ]
+ },
+ "CSE 3412": {
+  "title": "System Analysis and Design Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 3421": {
+  "title": "Software Engineering",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "CSI 321"
+  ]
+ },
+ "CSE 3422": {
+  "title": "Software Engineering Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 3521": {
+  "title": "Database Management Systems",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "CSI 221"
+  ]
+ },
+ "CSE 3522": {
+  "title": "Database Management Systems Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "CSE 3711": {
+  "title": "Computer Networks",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 323"
+  ]
+ },
+ "CSE 3712": {
+  "title": "Computer Networks Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 3715": {
+  "title": "Data Communication",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 3811": {
+  "title": "Artificial Intelligence",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSI 341"
+  ]
+ },
+ "CSE 3812": {
+  "title": "Artificial Intelligence Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4000A": {
+  "title": "Final Year Design Project - I",
+  "credit": 2,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4000B": {
+  "title": "Final Year Design Project - II",
+  "credit": 2,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4000C": {
+  "title": "Final Year Design Project - III",
+  "credit": 2,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4121": {
+  "title": "Security Monitoring",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4125": {
+  "title": "Ethical Hacking and Network Defense",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4133": {
+  "title": "Business Intelligence",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4165": {
+  "title": "Web Programming",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 465"
+  ]
+ },
+ "CSE 4181": {
+  "title": "Mobile Application Development",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 481"
+  ]
+ },
+ "CSE 4325": {
+  "title": "Microprocessors and Microcontrollers",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 425"
+  ]
+ },
+ "CSE 4326": {
+  "title": "Microprocessors and Microcontrollers Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4327": {
+  "title": "VLSI Design",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4329": {
+  "title": "Digital System Design",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4337": {
+  "title": "Robotics",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4379": {
+  "title": "Real-time Embedded Systems",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4399": {
+  "title": "Special Topics - Embedded Machine Learning",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4435": {
+  "title": "Software Architecture",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4451": {
+  "title": "Human Computer Interaction",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 451"
+  ]
+ },
+ "CSE 4485": {
+  "title": "Game Design and Development",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4495": {
+  "title": "Software Testing and Quality Assurance",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 495"
+  ]
+ },
+ "CSE 4509": {
+  "title": "Operating Systems",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSI 309"
+  ]
+ },
+ "CSE 4510": {
+  "title": "Operating Systems Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4511": {
+  "title": "",
+  "credit": null,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "CSE 4523": {
+  "title": "",
+  "credit": null,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4531": {
+  "title": "Computer Security",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4587": {
+  "title": "Cloud Computing",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "CSE 487"
+  ]
+ },
+ "CSE 4611": {
+  "title": "Compiler Design",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSI 411"
+  ]
+ },
+ "CSE 4621": {
+  "title": "Computer Graphics",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSI 421"
+  ]
+ },
+ "CSE 4777": {
+  "title": "Networks Security",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4783": {
+  "title": "Cryptography",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4811": {
+  "title": "Natural Language Processing",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4813": {
+  "title": "Deep Learning",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4815": {
+  "title": "Generative AI",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4817": {
+  "title": "Big Data Analytics",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4883": {
+  "title": "Digital Image Processing",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSI 483"
+  ]
+ },
+ "CSE 4889": {
+  "title": "Machine Learning",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 489"
+  ]
+ },
+ "CSE 4891": {
+  "title": "Data Mining",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 491"
+  ]
+ },
+ "CSE 4893": {
+  "title": "Introduction to Bioinformatics",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 493"
+  ]
+ },
+ "CSE 4945": {
+  "title": "UI: Concepts and Design",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "CSE 4949": {
+  "title": "IT Audit: Concepts and Practice",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "DS 1101": {
+  "title": "Fundamentals of Data Science",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 1115": {
+  "title": "Object Oriented Programming for Data Science",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 1116": {
+  "title": "Object Oriented Programming for Data Science Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 1501": {
+  "title": "Programming for Data Science",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 1502": {
+  "title": "Programming for Data Science Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 2251": {
+  "title": "Bayesian Statistics",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 3101": {
+  "title": "Advanced Probability and Statistics",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 3120": {
+  "title": "Technical Report Writing and Presentation",
+  "credit": 2,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 3521": {
+  "title": "Data Visualization",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 3522": {
+  "title": "Data Visualization Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 3881": {
+  "title": "Regression and Time Series Analysis",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 3885": {
+  "title": "Data Wrangling",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4000A": {
+  "title": "Capstone Project - I",
+  "credit": 2,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4115": {
+  "title": "Marketing Analytics",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4119": {
+  "title": "",
+  "credit": null,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4123": {
+  "title": "Human Computer Interaction",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4211": {
+  "title": "Deep Learning",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4213": {
+  "title": "Natural Language Processing",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4217": {
+  "title": "Data Privacy and Ethics",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4229": {
+  "title": "Data Warehousing",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4491": {
+  "title": "Machine Learning Systems Design",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4523": {
+  "title": "Simulation and Modeling",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4817": {
+  "title": "Big Data",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4825": {
+  "title": "",
+  "credit": null,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4889": {
+  "title": "Machine Learning",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4891": {
+  "title": "Data Analytics",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "DS 4892": {
+  "title": "Data Analytics Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "ECO 4101": {
+  "title": "Economics",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "ECO 213"
+  ]
+ },
+ "EEE 2113": {
+  "title": "Electrical Circuits",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 113"
+  ]
+ },
+ "EEE 2123": {
+  "title": "Electronics",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "CSE 123"
+  ]
+ },
+ "EEE 2124": {
+  "title": "Electronics Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "EEE 4261": {
+  "title": "Green Computing",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "ENG 1011": {
+  "title": "English I",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "ENG 101"
+  ]
+ },
+ "ENG 1013": {
+  "title": "English - II",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "ENG 103"
+  ]
+ },
+ "GED 1005": {
+  "title": "AI Literacy and Prompt Engineering",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "IPE 3401": {
+  "title": "Industrial and Operational Management",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "IPE 401"
+  ]
+ },
+ "MATH 1151": {
+  "title": "Fundamental Calculus",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "MATH 151"
+  ]
+ },
+ "MATH 1153": {
+  "title": "Advanced Calculus",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "MATH 2107": {
+  "title": "Linear Algebra",
+  "credit": 3,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "MATH 2183": {
+  "title": "Calculus and Linear Algebra",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "MATH 183"
+  ]
+ },
+ "MATH 2201": {
+  "title": "Coordinate Geometry and Vector Analysis",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "MATH 201"
+  ]
+ },
+ "MATH 2205": {
+  "title": "Probability and Statistics",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "STAT 205"
+  ]
+ },
+ "PHY 2105": {
+  "title": "Physics",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "PHY 105"
+  ]
+ },
+ "PHY 2106": {
+  "title": "Physics Laboratory",
+  "credit": 1,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "PMG 4101": {
+  "title": "Project Management",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": [
+   "CSE 469"
+  ]
+ },
+ "PSY 2101": {
+  "title": "Psychology",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": []
+ },
+ "SOC 2101": {
+  "title": "Society, Environment and Engineering Ethics",
+  "credit": 3,
+  "programs": [
+   "BSCSE"
+  ],
+  "aliases": [
+   "SOC 101"
+  ]
+ },
+ "SOC 2102": {
+  "title": "Society, Environment and Computing Ethics",
+  "credit": null,
+  "programs": [
+   "BSDS"
+  ],
+  "aliases": []
+ },
+ "TEC 2499": {
+  "title": "Technology Entrepreneurship",
+  "credit": 3,
+  "programs": [
+   "BSCSE",
+   "BSDS"
+  ],
+  "aliases": []
+ }
+}

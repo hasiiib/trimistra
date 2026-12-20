@@ -1,0 +1,47 @@
+{
+  "checked": "2026-12-19",
+  "problems": [],
+  "fees": {
+    "publishedFeePerCredit": 6500,
+    "trimesterFee": 6500,
+    "firstRetakeReductionPercent": 50,
+    "spouseWaiverPercent": 20,
+    "spouseMinimumGpa": 3,
+    "waiverMinimumCredits": {
+      "undergraduate": 9,
+      "graduate": 6
+    }
+  },
+  "trimesters": [
+    {
+      "id": "fall-2026",
+      "name": "Fall 2026",
+      "deadlines": [
+        "2026-11-22",
+        "2026-12-15",
+        "2027-01-13"
+      ],
+      "sourceUrl": "https://www.uiu.ac.bd/academics/calendar/fall-2026-trimester-undergraduate-programs/",
+      "rules": {
+        "lateFine": 500,
+        "installmentRates": [
+          0.4,
+          0.3,
+          0.3
+        ],
+        "registrationRules": [
+          {
+            "cohortFrom": 0,
+            "cohortTo": 251,
+            "registrationPayment": 0
+          },
+          {
+            "cohortFrom": 252,
+            "cohortTo": 999,
+            "registrationPayment": 20000
+          }
+        ]
+      }
+    }
+  ]
+}
