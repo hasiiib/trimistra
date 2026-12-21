@@ -14,7 +14,7 @@ import {
 
 const EXAM_NAMES: Record<Exam, string> = { mid: "Mid-term", final: "Final" };
 const list = (items: string[]) => new Intl.ListFormat("en", { type: "conjunction" }).format(items);
-const creditOf = (c: Course) => (c.credit === null ? "Credit not published" : `${c.credit} credit${c.credit === 1 ? "" : "s"}`);
+const creditOf = (c: Course) => (c.credit === null ? "Credits not published" : `${c.credit} credit${c.credit === 1 ? "" : "s"}`);
 const load = async (name: string) => {
   const response = await fetch(`/data/${name}.json`, { cache: "no-cache" });
   if (!response.ok) throw new Error(`${name} answered ${response.status}`);
@@ -126,13 +126,13 @@ function Planner({ routine, status }: { routine: ExamRoutine; status: Status }) 
               Selected courses <span className="muted">({selected.length})</span>
             </span>
             <span className="pill" role="status">
-              Total credit: {credits}
+              Total Credits: {credits}
               {unknown.length > 0 && "+"}
             </span>
           </div>
           {unknown.length > 0 && (
             <p className="credit-note">
-              UIU has not published the credit of {list(unknown.map((c) => c.code))}, so the total doesn’t include{" "}
+              UIU has not published the credits for {list(unknown.map((c) => c.code))}, so the total doesn’t include{" "}
               {unknown.length === 1 ? "it" : "them"}.
             </p>
           )}

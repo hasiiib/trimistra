@@ -50,6 +50,16 @@ describe("App", () => {
     expect(screen.queryByText("Your payment plan")).toBeNull();
   });
 
+  it("shows only the current trimester, and none once its last deadline has passed", () => {
+    render(<App />);
+    expect(screen.getByText("Trimester").parentElement!.textContent).toContain("Fall 2026");
+    expect(screen.queryByRole("combobox", { name: "Trimester" })).toBeNull();
+    cleanup();
+    vi.setSystemTime(new Date("2027-01-14T06:00:00Z"));
+    render(<App />);
+    expect(screen.getByText("Trimester").parentElement!.textContent).toContain("not published yet");
+  });
+
   it("warns about unverified and stacked awards", async () => {
     render(<App />);
     const user = await fill("0112310456", "15");

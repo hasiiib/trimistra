@@ -71,36 +71,39 @@ export function App() {
     formRef.current?.querySelector("input")?.focus();
   }
 
-  return (
-    <>
-      <header className="masthead">
-        <a className="back" href="/">
-          ← Back
-        </a>
-        <h1>UIU installment calculator</h1>
-        <p>
-          See how much to pay by each deadline so you don’t get the Tk. {paymentRules(values.trimesterId).lateFine} late fine. This is an
-          unofficial estimate, made independently of UIU.
-        </p>
-      </header>
+  const trimester = policy.trimesters.find((t) => t.id === values.trimesterId);
 
-      <div className="page">
+  return (
+    <main>
+      <div className="section-top">
+        <span className="eyebrow">TUITION FEE CALCULATOR</span>
+        {trimester && <span className="pill">{trimester.name}</span>}
+      </div>
+      <h1>Plan your payments</h1>
+      <p className="muted">
+        See how much to pay by each deadline so you don’t get the Tk. {paymentRules(values.trimesterId).lateFine} late fine. This is an
+        unofficial estimate, made independently of UIU.
+      </p>
+
       {policy.problems.length > 0 && (
-        <p className="stale" role="status">
-          UIU has changed something this calculator could not read automatically, so a rule or date here may be out of
-          date. Check{" "}
-          {policy.problems.map((p, i) => (
-            <span key={p.url}>
-              {i > 0 && ", "}
-              <a href={p.url} target="_blank" rel="noreferrer">
-                {p.title}
-              </a>
-            </span>
-          ))}{" "}
-          before you pay.
-        </p>
+        <div className="notice" role="status">
+          <strong>A rule or date here may be out of date</strong>
+          <p>
+            UIU has changed something this calculator could not read automatically. Check{" "}
+            {policy.problems.map((p, i) => (
+              <span key={p.url}>
+                {i > 0 && ", "}
+                <a href={p.url} target="_blank" rel="noreferrer">
+                  {p.title}
+                </a>
+              </span>
+            ))}{" "}
+            before you pay.
+          </p>
+        </div>
       )}
-      <main>
+
+      <div className="fee-layout">
         <CalculatorForm
           ref={formRef}
           values={values}
@@ -115,9 +118,10 @@ export function App() {
           }}
         />
         <PaySlip ref={slipRef} result={result} stale={stale} today={todayInDhaka()} />
-      </main>
+      </div>
 
-      <footer>
+      <footer className="panel fee-notes">
+        <div className="panel-title">About this estimate</div>
         <p>
           This calculator provides an estimate based on the inputs and the UIU policy settings currently configured. It
           is not an official UIU bill. Scholarship/waiver eligibility, cohort-specific registration payment, deadlines,
@@ -138,7 +142,12 @@ export function App() {
           ))}
         </ul>
       </footer>
+
+      <div className="nav">
+        <a className="secondary back" href="/">
+          ← Back
+        </a>
       </div>
-    </>
+    </main>
   );
 }

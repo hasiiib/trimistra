@@ -27,6 +27,7 @@ export function CalculatorForm({ ref, values, errors, history, onChange, onSubmi
   return (
     <form
       ref={ref}
+      className="panel"
       noValidate
       aria-label="Your trimester"
       onSubmit={(e) => {
@@ -34,6 +35,7 @@ export function CalculatorForm({ ref, values, errors, history, onChange, onSubmi
         onSubmit();
       }}
     >
+      <div className="panel-title">Your trimester</div>
       <StudentIdField
         value={values.studentId}
         error={errors.studentId}
@@ -42,17 +44,10 @@ export function CalculatorForm({ ref, values, errors, history, onChange, onSubmi
         onClearHistory={onClearHistory}
       />
 
-      <div className="field">
-        <label htmlFor="trimesterId">Trimester</label>
-        <select id="trimesterId" value={values.trimesterId} onChange={(e) => onChange({ trimesterId: e.target.value })}>
-          {policy.trimesters.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}
-            </option>
-          ))}
-          <option value="">Another trimester (no dates yet)</option>
-        </select>
-      </div>
+      <p className="current-trimester">
+        <span>Trimester</span>
+        <strong>{policy.trimesters.find((t) => t.id === values.trimesterId)?.name ?? "Next calendar not published yet"}</strong>
+      </p>
 
       <div className="pair">
         <NumberField
@@ -72,6 +67,7 @@ export function CalculatorForm({ ref, values, errors, history, onChange, onSubmi
         />
       </div>
 
+      <div className="panel-title">Retakes, waivers and scholarships</div>
       <NumberField
         id="firstRetakeCredits"
         label="First-time Retake/Repeat Credits (optional)"
@@ -89,20 +85,22 @@ export function CalculatorForm({ ref, values, errors, history, onChange, onSubmi
         onChange={(nonWaivableCredits) => onChange({ nonWaivableCredits })}
       />
 
-      <YesNoField
-        name="spouse"
-        label="Spouse waiver?"
-        value={values.spouse}
-        error={errors.spouse}
-        onChange={(spouse) => onChange({ spouse })}
-      />
-      <YesNoField
-        name="other"
-        label="Other scholarship or waiver?"
-        value={values.other}
-        error={errors.other}
-        onChange={(other) => onChange({ other })}
-      />
+      <div className="pair">
+        <YesNoField
+          name="spouse"
+          label="Spouse waiver?"
+          value={values.spouse}
+          error={errors.spouse}
+          onChange={(spouse) => onChange({ spouse })}
+        />
+        <YesNoField
+          name="other"
+          label="Other scholarship or waiver?"
+          value={values.other}
+          error={errors.other}
+          onChange={(other) => onChange({ other })}
+        />
+      </div>
       {values.other === "yes" && (
         <NumberField
           id="otherPercent"
@@ -113,6 +111,7 @@ export function CalculatorForm({ ref, values, errors, history, onChange, onSubmi
           onChange={(otherPercent) => onChange({ otherPercent })}
         />
       )}
+      <div className="panel-title">Payments so far</div>
       <NumberField
         id="alreadyPaid"
         label="Already paid this trimester (Tk., optional)"
@@ -124,9 +123,9 @@ export function CalculatorForm({ ref, values, errors, history, onChange, onSubmi
 
       <fieldset className="field" aria-describedby="late-note">
         <legend>Late fines (optional)</legend>
-        <div className="choices late">
+        <div className="day-filter">
           {LATE_OPTIONS.map(([stage, label]) => (
-            <label key={stage}>
+            <label className="filter-pill" key={stage}>
               <input
                 type="checkbox"
                 checked={values.late.includes(stage)}
@@ -147,7 +146,7 @@ export function CalculatorForm({ ref, values, errors, history, onChange, onSubmi
         <button type="submit" className="primary">
           Calculate
         </button>
-        <button type="button" className="link" onClick={onReset}>
+        <button type="button" className="secondary" onClick={onReset}>
           Reset
         </button>
       </div>
@@ -200,9 +199,9 @@ function YesNoField({ name, label, value, error, onChange }: YesNoFieldProps) {
   return (
     <fieldset className="field" aria-invalid={!!error} aria-describedby={error ? `${name}-note` : undefined}>
       <legend>{label}</legend>
-      <div className="choices">
+      <div className="day-filter">
         {(["yes", "no"] as const).map((option) => (
-          <label key={option}>
+          <label className="filter-pill" key={option}>
             <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} />
             {option === "yes" ? "Yes" : "No"}
           </label>

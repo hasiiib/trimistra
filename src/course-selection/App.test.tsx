@@ -60,16 +60,16 @@ describe("Course Selection", () => {
     serve({}, { ...routine, courses: [...routine.courses, course("BDS 1202", 2, 1, { title: "", credit: null })] });
     render(<App />);
     const user = userEvent.setup();
-    const total = () => screen.getByText(/Total credit/).textContent;
+    const total = () => screen.getByText(/Total Credits/).textContent;
     await user.click(await screen.findByRole("button", { name: "Add CSE 4509" }));
-    expect(total()).toBe("Total credit: 3");
+    expect(total()).toBe("Total Credits: 3");
     await user.click(screen.getByRole("button", { name: "Add CSE 1112" }));
-    expect(total()).toBe("Total credit: 4");
+    expect(total()).toBe("Total Credits: 4");
     await user.click(screen.getByRole("button", { name: "Add BDS 1202" }));
-    expect(total()).toBe("Total credit: 4+");
-    expect(screen.getByText(/not published the credit of BDS 1202/)).toBeTruthy();
+    expect(total()).toBe("Total Credits: 4+");
+    expect(screen.getByText(/not published the credits for BDS 1202/)).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Remove CSE 4509" }));
-    expect(total()).toBe("Total credit: 1+");
+    expect(total()).toBe("Total Credits: 1+");
   });
 
   it("places courses in the routine and warns about clashes", async () => {

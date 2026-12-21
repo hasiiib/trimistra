@@ -1,6 +1,7 @@
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
 export const formatNumber = (n: number) => number.format(n);
+export const formatCredits = (n: number) => `${number.format(n)} credit${n === 1 ? "" : "s"}`;
 /** The no-break space keeps "Tk." on the same line as its amount. */
 export const formatTaka = (n: number) => `Tk.\u00a0${number.format(n)}`;
 
