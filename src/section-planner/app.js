@@ -4,6 +4,7 @@ import {availability,sourceLink} from './availability.js';
 const $=id=>document.getElementById(id),days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
 let sections=[],selected=new Map(),routines=[],controller=null,shown=0,step=0,completed=false,conditionalUsed=false,facultyPrefs=new Map(),displayedRoutines=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,word)=>n.toLocaleString()+' '+word+(n===1?'':'s');
 const identity=s=>s.program+'|'+s.code;
 const conditional=s=>/if\s+required/i.test((s.notes||'')+' '+s.section);
 const time=n=>{let h=Math.floor(n/60),m=n%60;return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
@@ -31,11 +32,11 @@ function notice(title,text,source){
 $('courseBack').onclick=()=>{location.href='/'};
 $('newSelection').onclick=()=>view('courses');
 function courses(){const m=new Map();for(const s of sections){const key=identity(s);if(!m.has(key))m.set(key,[]);m.get(key).push(s)}return m}
-function renderCourses(){const all=courses(),filter=$('programFilter').value,q=$('search').value.trim().toLowerCase();$('courseList').replaceChildren();let n=0;for(const [key,group] of all){const s=group[0];if(filter!=='All'&&s.program!==filter)continue;if(!(`${s.code} ${s.title} ${s.program}`).toLowerCase().includes(q))continue;n++;const item=document.createElement('div');item.className='course-item';const desc=document.createElement('div');desc.innerHTML=`<strong>${esc(s.code)} · ${esc(s.title)}</strong><small>${esc(s.program)} · ${group.length} sections</small>`;const add=document.createElement('button');add.className='add';add.textContent=selected.has(key)?'✓':'+';add.disabled=selected.has(key);add.title='Add course';add.onclick=()=>{selected.set(key,group);renderCourses()};item.append(desc,add);$('courseList').append(item)}$('availableCount').textContent=`(${n})`;renderSelected()}
-function renderSelected(){$('selectedList').replaceChildren();for(const [key,group] of selected){const s=group[0],item=document.createElement('div');item.className='selected-item';const desc=document.createElement('div');desc.innerHTML=`<strong>${esc(s.code)} · ${esc(s.title)}</strong><small>${esc(s.program)} · ${group.length} sections</small>`;const del=document.createElement('button');del.className='remove';del.textContent='×';del.title='Remove course';del.onclick=()=>{selected.delete(key);facultyPrefs.delete(key);renderCourses()};const pref=document.createElement('div');pref.className='faculty-preferences';const hint=document.createElement('div');hint.className='faculty-pref-label';hint.textContent='Preferred faculty (optional)';pref.append(hint);const names=[...new Set(group.map(z=>(z.faculty||'').trim()).filter(n=>n&&n.toUpperCase()!=='TBA'))].sort((a,b)=>a.localeCompare(b));const active=facultyPrefs.get(key)||new Set();for(const name of names){const option=document.createElement('label');option.className='faculty-choice faculty-choice-vertical';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=active.has(name);checkbox.onchange=()=>{const chosen=facultyPrefs.get(key)||new Set();if(checkbox.checked)chosen.add(name);else chosen.delete(name);if(chosen.size)facultyPrefs.set(key,chosen);else facultyPrefs.delete(key)};option.append(checkbox,document.createTextNode(name));pref.append(option)}if(!names.length){const no=document.createElement('small');no.textContent='No assigned faculty listed';pref.append(no)}desc.append(pref);item.append(desc,del);$('selectedList').append(item)}$('selectedCount').textContent=`(${selected.size})`;$('generate').disabled=!selected.size}
+function renderCourses(){const all=courses(),filter=$('programFilter').value,q=$('search').value.trim().toLowerCase();$('courseList').replaceChildren();let n=0;for(const [key,group] of all){const s=group[0];if(filter!=='All'&&s.program!==filter)continue;if(!(`${s.code} ${s.title} ${s.program}`).toLowerCase().includes(q))continue;n++;const item=document.createElement('div');item.className='course-item';const desc=document.createElement('div');desc.innerHTML=`<strong>${esc(s.code)} · ${esc(s.title)}</strong><small>${esc(s.program)} · ${plural(group.length,'section')}</small>`;const add=document.createElement('button');add.className='add';add.textContent=selected.has(key)?'✓':'+';add.disabled=selected.has(key);add.title='Add course';add.onclick=()=>{selected.set(key,group);renderCourses()};item.append(desc,add);$('courseList').append(item)}$('availableCount').textContent=`(${n})`;renderSelected()}
+function renderSelected(){$('selectedList').replaceChildren();for(const [key,group] of selected){const s=group[0],item=document.createElement('div');item.className='selected-item';const desc=document.createElement('div');desc.innerHTML=`<strong>${esc(s.code)} · ${esc(s.title)}</strong><small>${esc(s.program)} · ${plural(group.length,'section')}</small>`;const del=document.createElement('button');del.className='remove';del.textContent='×';del.title='Remove course';del.onclick=()=>{selected.delete(key);facultyPrefs.delete(key);renderCourses()};const pref=document.createElement('div');pref.className='faculty-preferences';const hint=document.createElement('div');hint.className='faculty-pref-label';hint.textContent='Preferred faculty (optional)';pref.append(hint);const names=[...new Set(group.map(z=>(z.faculty||'').trim()).filter(n=>n&&n.toUpperCase()!=='TBA'))].sort((a,b)=>a.localeCompare(b));const active=facultyPrefs.get(key)||new Set();for(const name of names){const option=document.createElement('label');option.className='faculty-choice faculty-choice-vertical';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=active.has(name);checkbox.onchange=()=>{const chosen=facultyPrefs.get(key)||new Set();if(checkbox.checked)chosen.add(name);else chosen.delete(name);if(chosen.size)facultyPrefs.set(key,chosen);else facultyPrefs.delete(key)};option.append(checkbox,document.createTextNode(name));pref.append(option)}if(!names.length){const no=document.createElement('small');no.textContent='No assigned faculty listed';pref.append(no)}desc.append(pref);item.append(desc,del);$('selectedList').append(item)}$('selectedCount').textContent=`(${selected.size})`;$('generate').disabled=!selected.size}
 $('search').oninput=renderCourses;$('programFilter').onchange=renderCourses;
 let routineWorker=null;
-$('cancel').onclick=()=>{if(routineWorker){routineWorker.terminate();routineWorker=null;controller=null;completed=false;$('generateText').textContent='Cancelled: routine enumeration incomplete.';$('generatePanel').hidden=true;$('generate').disabled=false;if(routines.length){view('results');renderResults()}}};
+$('cancel').onclick=()=>{if(routineWorker){routineWorker.terminate();routineWorker=null;controller=null;completed=false;$('generateText').textContent='Cancelled. Not all routines were generated.';$('generatePanel').hidden=true;$('generate').disabled=false;if(routines.length){view('results');renderResults()}}};
 $('generate').onclick=()=>{
  if(!selected.size)return;
  if(routineWorker){routineWorker.terminate();routineWorker=null}
@@ -74,7 +75,7 @@ function weeklyGrid(routine){
  const grid=document.createElement('div');grid.className='weekly-grid';
  const heading=document.createElement('div');heading.className='weekly-heading';
  const totalCredit=routine.reduce((n,s)=>n+(Number(s.credit)||0),0);
- heading.innerHTML='<strong>Class Routine</strong><span>'+routine.length+' courses · '+totalCredit+' credits · '+new Set(records.map(x=>x.day)).size+' class days</span>';grid.append(heading);
+ heading.innerHTML='<strong>Class Routine</strong><span>'+plural(routine.length,'course')+' · '+plural(totalCredit,'credit')+' · '+plural(new Set(records.map(x=>x.day)).size,'class day')+'</span>';grid.append(heading);
  const board=document.createElement('div');board.className='week-board';
  const axis=document.createElement('div');axis.className='week-axis';
  const corner=document.createElement('div');corner.className='week-corner';corner.textContent='DAY / TIME';axis.append(corner);
@@ -128,14 +129,14 @@ function preferredConflicts(){
 }
 function showPreferenceFallback(best,required){
  const wrapper=document.createElement('div');
- const note=document.createElement('p');note.textContent=`No valid routine contains all ${required} selected faculty preferences together. Showing conflict-free routines matching ${best} preferred course${best===1?'':'s'} instead.`;wrapper.append(note);
+ const note=document.createElement('p');note.textContent=`No valid routine matches all of your faculty preferences. Showing conflict-free routines that match your preferred faculty in ${best} of ${plural(required,'course')} instead.`;wrapper.append(note);
  const overlaps=preferredConflicts();
  if(overlaps.length){
   const intro=document.createElement('p');intro.textContent='These preferred sections have overlapping class times (possible conflicts):';wrapper.append(intro);
   const list=document.createElement('ul');for(const message of overlaps.slice(0,16)){const li=document.createElement('li');li.textContent=message;list.append(li)}wrapper.append(list);
-  if(overlaps.length>16){const more=document.createElement('p');more.textContent=`And ${overlaps.length-16} more overlapping pairs.`;wrapper.append(more)}
+  if(overlaps.length>16){const more=document.createElement('p');more.textContent=`And ${plural(overlaps.length-16,'more overlapping pair')}.`;wrapper.append(more)}
  }else{
-  const p=document.createElement('p');p.textContent='There is no single direct overlap between the preferred sections found. Their combined choices may still be impossible because of other selected courses or available sections.';wrapper.append(p);
+  const p=document.createElement('p');p.textContent='No direct overlap was found between the preferred sections. They may still be impossible to combine because of your other courses or the available sections.';wrapper.append(p);
  }
  modal('Faculty preference conflict',wrapper);
 }
@@ -160,7 +161,7 @@ function routineCard(item){
  const card=document.createElement('article');card.className='routine-card';
  const top=document.createElement('div');top.className='routine-top';
  const heading=document.createElement('strong');heading.textContent='Routine '+(item.index+1);
- const extras=document.createElement('span');extras.className='routine-meta';extras.textContent=classDayCount(item.routine)+' class days';
+ const extras=document.createElement('span');extras.className='routine-meta';extras.textContent=plural(classDayCount(item.routine),'class day');
  const save=document.createElement('button');save.className='primary';save.textContent='↓ Export';save.onclick=()=>exportDialog(item.routine);
  top.append(heading,extras,save);card.append(top,table(item.routine));return card;
 }
@@ -169,19 +170,19 @@ function renderResults(){
  shown=0;$('routines').replaceChildren();
  const count=displayedRoutines.length,total=routines.length;
  $('resultCount').textContent=count===total?total.toLocaleString():count.toLocaleString()+' / '+total.toLocaleString();
- $('resultStatus').textContent=!completed?'Generating routines...':total?`Completed · ${total.toLocaleString()} valid routines${conditionalUsed?' · If Required sections considered because no regular-only routine was possible':''}`:'No conflict-free routine was found with the selected courses.';
+ $('resultStatus').textContent=!completed?'Generating routines...':total?`Completed · ${plural(total,'valid routine')}${conditionalUsed?' · Includes “If Required” sections because no routine was possible without them':''}`:'No conflict-free routine was found with the selected courses.';
  const chosen=[...document.querySelectorAll('.dayChoice:checked')].map(el=>+el.value);
- const selectedDays=chosen.map(n=>n+' day'+(n===1?'':'s')).join(' or ');
+ const selectedDays=chosen.map(n=>plural(n,'day')).join(' or ');
  const preferred=$('preferredOnly').checked;
- let feedback=count?`Showing ${count.toLocaleString()} of ${total.toLocaleString()} routines`:'';
+ let feedback=count?`Showing ${count.toLocaleString()} of ${plural(total,'routine')}`:'';
  if(!count&&total){
    if(!completed)feedback='No matching routine found yet. Generation is still running.';
-   else if(preferred&&facultyPrefs.size)feedback='No routine matches all selected preferred faculty'+(!$('dayAll').checked&&chosen.length?' and the selected class-day filters':'')+'. Turn off Preferred Faculty Only or change the day filters to see other routines.';
+   else if(preferred&&facultyPrefs.size)feedback='No routine matches all of your preferred faculty members'+(!$('dayAll').checked&&chosen.length?' and the selected class-day filters':'')+'. Turn off “Preferred faculty only” or change the day filters to see other routines.';
    else if(!$('dayAll').checked&&chosen.length)feedback=`No routine is possible with ${selectedDays} of classes per week.`;
    else feedback='No routines match these filters.';
  }
- if(preferred&&!facultyPrefs.size)feedback='Select a preferred faculty on the Courses page to use this filter.';
- if(preferred&&preferenceView.fallback)feedback=`No routine matches every preferred faculty. Showing routines with the maximum ${preferenceView.best} of ${preferenceView.target} preferred faculty matches.`;
+ if(preferred&&!facultyPrefs.size)feedback='Select a preferred faculty member on the course selection step to use this filter.';
+ if(preferred&&preferenceView.fallback)feedback=`No routine matches all of your faculty preferences. Showing routines that match ${preferenceView.best} of ${plural(preferenceView.target,'preference')}.`;
  if(preferred&&completed&&preferenceView.fallback){const key=[preferenceView.best,preferenceView.target,[...facultyPrefs].map(([k,v])=>k+':'+[...v].sort().join(',')).sort().join('|'),document.querySelectorAll('.dayChoice:checked').length].join('::');if(fallbackPopupKey!==key){fallbackPopupKey=key;showPreferenceFallback(preferenceView.best,preferenceView.target)}}
  $('filterFeedback').textContent=feedback;
  renderMore(20);
@@ -219,7 +220,7 @@ function gridExportRows(routine){
  const days=['Sat','Sun','Mon','Tue','Wed','Thu',...(records.some(x=>x.day==='Fri')?['Fri']:[])];
  const cells=days.map(day=>{
   const row=Array(markers.length).fill('');
-  row[0]=({Sat:'Saturday',Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'})[day];
+  row[0]=({Sat:'Saturday',Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday'})[day];
   for(const m of records.filter(x=>x.day===day)){
    const col=markers.indexOf(m.start)+1;
    row[col]=[m.code+' · '+m.section,m.title,m.faculty||'TBA',m.room||'Room not listed',time(m.start)+'–'+time(m.end)].join('\n');
@@ -238,7 +239,7 @@ async function renderExportCanvas(routine){
  finally{stage.remove()}
 }
 function exportDialog(routine){
- const div=document.createElement('div'),p=document.createElement('p');p.textContent='Choose the format for this weekly Class Routine.';div.append(p);
+ const div=document.createElement('div'),p=document.createElement('p');p.textContent='Choose a format for this class routine.';div.append(p);
  for(const fmt of ['PDF','PNG','XLSX','CSV','JSON','ICS']){
   const b=document.createElement('button');b.className='secondary';b.style.margin='6px';b.textContent=fmt;
   b.onclick=async()=>{
@@ -271,7 +272,7 @@ function exportDialog(routine){
       lines.push('BEGIN:VEVENT','UID:uiu-'+Date.now()+'-'+count+++'@section-planner','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'),
        'SUMMARY:'+safe(title),'DTSTART;TZID=Asia/Dhaka:'+stamp(date,meeting.start),
        'DTEND;TZID=Asia/Dhaka:'+stamp(date,meeting.end),'RRULE:FREQ=WEEKLY;UNTIL='+until,
-       'LOCATION:'+safe(meeting.room||''),'DESCRIPTION:'+safe('Faculty: '+(section.faculty||'TBA')+' | Credit: '+(section.credit||'Not listed')),'END:VEVENT');
+       'LOCATION:'+safe(meeting.room||''),'DESCRIPTION:'+safe('Faculty: '+(section.faculty||'TBA')+' | Credits: '+(section.credit||'Not listed')),'END:VEVENT');
      }
      lines.push('END:VCALENDAR');
      saveBlob(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),'Class_Routine.ics');

@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from "react";
 import { calculateFees, calculateInstallments, type FeeBreakdown, type PaymentPlan, type Stage, type StageId } from "../lib/calculator";
 import type { ParsedForm } from "../lib/form";
-import { formatDate, formatNumber, formatTaka } from "../lib/format";
+import { formatCredits, formatDate, formatNumber, formatTaka } from "../lib/format";
 import { findRegistrationRule, paymentRules, policy, type PaymentRules } from "../lib/policy";
 
 const STAGE_NAMES: Record<StageId, string> = {
@@ -22,8 +22,9 @@ interface Props {
 export function PaySlip({ ref, result, stale, today }: Props) {
   if (!result) {
     return (
-      <section className="slip blank" aria-label="Your payment plan">
-        <p>Fill in the form and choose Calculate. Your fee and the amount to pay by each deadline will appear here.</p>
+      <section className="panel blank" aria-label="Your payment plan">
+        <div className="panel-title">No payment plan yet</div>
+        <p className="muted">Fill in the form and choose Calculate. Your fee and the amount to pay by each deadline will appear here.</p>
         {["Registration", "1st installment", "2nd installment", "3rd installment"].map((name) => (
           <div className="stub" key={name} aria-hidden="true">
             <span>{name}</span>
@@ -57,37 +58,40 @@ export function PaySlip({ ref, result, stale, today }: Props) {
 
   return (
     <section className="slip" aria-labelledby="slip-title">
-      {stale && (
-        <p className="stale" role="status">
-          You changed the form. Choose Calculate to update this slip.
-        </p>
-      )}
-      <div className="slip-head">
-        <h2 id="slip-title" ref={ref} tabIndex={-1}>
-          Your payment plan
-        </h2>
-        <p>
+      <div className="panel">
+        {stale && (
+          <p className="notice" role="status">
+            You changed the form. Choose Calculate to update this plan.
+          </p>
+        )}
+        <div className="slip-head">
+          <h2 id="slip-title" ref={ref} tabIndex={-1}>
+            Your payment plan
+          </h2>
+          <span className="pill">Total: {formatTaka(plan.totalDue)}</span>
+        </div>
+        <p className="muted">
           Batch {result.batch}, {trimester?.name ?? "dates not set"}
         </p>
+
+        {paid > 0 && <Progress paid={paid} total={plan.totalDue} stages={plan.stages} />}
+
+        <ol className="stubs">
+          {plan.stages.map((stage) => (
+            <Stub key={stage.id} stage={stage} deadline={deadlineOf(stage.id)} passed={hasPassed(stage.id)} paid={paid} lateFine={rules.lateFine} />
+          ))}
+        </ol>
+        {trimester ? (
+          <p className="after-stubs">
+            Dates are from the <a href={trimester.sourceUrl} target="_blank" rel="noreferrer">{trimester.name} calendar</a>.
+            UIU can revise them.
+          </p>
+        ) : (
+          <p className="after-stubs">
+            Find your installment dates in the <a href="https://www.uiu.ac.bd/academics/calendar/" target="_blank" rel="noreferrer">UIU academic calendar</a>.
+          </p>
+        )}
       </div>
-
-      {paid > 0 && <Progress paid={paid} total={plan.totalDue} stages={plan.stages} />}
-
-      <ol className="stubs">
-        {plan.stages.map((stage) => (
-          <Stub key={stage.id} stage={stage} deadline={deadlineOf(stage.id)} passed={hasPassed(stage.id)} paid={paid} lateFine={rules.lateFine} />
-        ))}
-      </ol>
-      {trimester ? (
-        <p className="after-stubs">
-          Dates are from the <a href={trimester.sourceUrl} target="_blank" rel="noreferrer">{trimester.name} calendar</a>.
-          UIU can revise them.
-        </p>
-      ) : (
-        <p className="after-stubs">
-          Find your installment dates in the <a href="https://www.uiu.ac.bd/academics/calendar/" target="_blank" rel="noreferrer">UIU academic calendar</a>.
-        </p>
-      )}
 
       <Breakdown input={result} fees={fees} plan={plan} lateFine={rules.lateFine} />
       <Notices input={result} fees={fees} fines={plan.fines} rules={rules} hasRule={rule !== null} registrationPayment={rule?.registrationPayment ?? 0} />
@@ -150,7 +154,7 @@ function Stub({ stage, deadline, passed, paid, lateFine }: { stage: Stage; deadl
         <strong>{formatTaka(stage.payAtThisStage)}</strong>
       </p>
       <p className="detail">
-        {isInstallment ? `By ${name} deadline` : stage.id === "fine" ? "To clear your bill" : "At registration"}, total paid should reach{" "}
+        {isInstallment ? `By the ${name} deadline` : stage.id === "fine" ? "To clear your bill" : "At registration"}, your total paid should reach{" "}
         <b>{formatTaka(stage.target)}</b>. {paid > 0 && <>You have paid {formatTaka(paid)}. </>}
         You still need to pay <b>{formatTaka(stage.stillNeeded)}</b>
         {stage.stillNeeded > stage.payAtThisStage && ", including the earlier stages"}.
@@ -174,9 +178,9 @@ function Stub({ stage, deadline, passed, paid, lateFine }: { stage: Stage; deadl
 
 function Breakdown({ input, fees, plan, lateFine }: { input: ParsedForm; fees: FeeBreakdown; plan: PaymentPlan; lateFine: number }) {
   const hasSpecialCredits = input.firstRetakeCredits > 0 || input.nonWaivableCredits > 0;
-  const atFullRate = (credits: number) => `${formatNumber(credits)} credits at ${formatTaka(input.feePerCredit)} each`;
+  const atFullRate = (credits: number) => `${formatCredits(credits)} at ${formatTaka(input.feePerCredit)} each`;
   return (
-    <div className="breakdown">
+    <div className="panel">
       <h3>How the fee adds up</h3>
       <dl>
         {(fees.regularCredits > 0 || !hasSpecialCredits) && (
@@ -200,7 +204,7 @@ function Breakdown({ input, fees, plan, lateFine }: { input: ParsedForm; fees: F
         {fees.secondAwardPercent > 0 && fees.secondAwardCredits > 0 && (
           <Line
             label="Scholarship or other waiver"
-            note={`${formatNumber(fees.secondAwardPercent)}% of ${formatTaka(fees.secondAwardBase)}, on ${formatNumber(fees.secondAwardCredits)} credits`}
+            note={`${formatNumber(fees.secondAwardPercent)}% of ${formatTaka(fees.secondAwardBase)}, on ${formatCredits(fees.secondAwardCredits)}`}
           >
             −{formatTaka(fees.secondAwardAmount)}
           </Line>
@@ -336,7 +340,7 @@ function Notices({ input, fees, fines, rules, hasRule, registrationPayment }: No
 
   if (notices.length === 0) return null;
   return (
-    <div className="notices">
+    <div className="panel notices">
       <h3>Check these with UIU</h3>
       <ul>
         {notices.map((n) => (

@@ -5,26 +5,27 @@
 .course-item small, .selected-item small { color: #667284; }
 .course-item .clash-note, .selected-item .clash-note { color: #b3261e; font-weight: 700; }
 
-.exam-routine { margin-top: 20px; padding: 19px; background: white; border: 1px solid var(--line); border-radius: 20px; }
-.exam-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.exam-top h3 { font: 800 19px "Manrope Variable", sans-serif; }
+.exam-routine { margin-top: 16px; padding: 14px 16px; background: white; border: 1px solid var(--line); border-radius: 16px; }
+.exam-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.exam-top h3 { font: 800 17px "Manrope Variable", sans-serif; }
 
-.clash, .no-clash { margin: 0 0 12px; padding: 12px 16px; border-radius: 13px; font-size: 14px; line-height: 1.55; }
+.clash, .no-clash { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; }
 .clash { color: #7d1c16; background: #fdeceb; border: 1px solid #efb4b0; }
 .clash strong { display: block; }
 .no-clash { color: #1c5a3c; background: #e7f5ed; border: 1px solid #b4dcc5; font-weight: 700; }
 
 .exam-routine table { font-size: 13px; table-layout: fixed; }
+.exam-routine th { padding: 8px 9px; }
 .exam-routine thead th:first-child { width: 92px; }
 .exam-routine tbody th { text-align: center; background: #fffaf6; color: var(--dark); border-bottom: 1px solid #eaeef3; border-right: 1px solid #f4dfce; }
-.exam-routine td { padding: 7px; height: 46px; border-right: 1px solid #eaeef3; }
+.exam-routine td { padding: 5px; height: 36px; border-right: 1px solid #eaeef3; }
 .exam-routine td.has-clash { background: #fdeceb !important; }
-.exam { padding: 7px 10px; line-height: 1.35; background: #fff3d9; border: 1px solid #c9a46a; border-radius: 8px; }
+.exam { padding: 5px 9px; line-height: 1.3; background: #fff3d9; border: 1px solid #c9a46a; border-radius: 8px; }
 .exam + .exam { margin-top: 6px; }
 .exam b { display: block; }
 .has-clash .exam { background: white; border-color: #c9443b; }
 
-.exam-notes { margin: 16px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: #56616f; }
+.exam-notes { margin: 12px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: #56616f; }
 .exam-notes a { color: #a8480c; }
 
 @media (max-width: 480px) {
@@ -32,5 +33,5 @@
   .toolbar .search, .toolbar select { flex: 1 1 100%; }
 }
 /* The negative margin keeps both panels' lists level. */
-.panel .with-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: -6px 10px; }
+.panel .with-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: -4px 6px; }
 .credit-note { margin: 0 0 12px; color: #b3261e; font-size: 13px; line-height: 1.5; }

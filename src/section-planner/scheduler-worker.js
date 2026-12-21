@@ -32,7 +32,7 @@ onmessage=e=>{
  try{
   const groups=e.data.groups;
   if(!groups.length||groups.length>20||groups.some(g=>!g.length||g.length>250))throw Error('Select between 1 and 20 courses with valid sections.');
-  if(new Set(groups.map(g=>g[0].program+'|'+g[0].code)).size!==groups.length)throw Error('Duplicate course selected.');
+  if(new Set(groups.map(g=>g[0].program+'|'+g[0].code)).size!==groups.length)throw Error('The same course is selected twice.');
   for(const g of groups)if(g.some(s=>s.program!==g[0].program||s.code!==g[0].code))throw Error('Invalid course sections.');
   const canRegular=groups.every(g=>g.some(s=>!conditional(s)));
   let first=canRegular?run(groups,true):{valid:0,rejected:0,complete:true};

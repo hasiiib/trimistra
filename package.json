@@ -12,7 +12,6 @@
     "update-fees": "node scripts/update-fees.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/anek-latin": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
     "html2canvas": "^1.4.1",
