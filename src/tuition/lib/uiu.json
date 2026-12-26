@@ -1,37 +1,6 @@
 {
-  "checked": "2026-12-24",
-  "problems": [
-    {
-      "title": "Fall 2026 academic calendar",
-      "url": "https://www.uiu.ac.bd/academics/calendar/fall-2026-trimester-undergraduate-programs/",
-      "reason": "could not find all three installment dates"
-    },
-    {
-      "title": "Fall 2027 academic calendar",
-      "url": "https://www.uiu.ac.bd/academics/calendar/fall-2027-trimester-undergraduate-programs/",
-      "reason": "could not find all three installment dates"
-    },
-    {
-      "title": "Spring 2027 academic calendar",
-      "url": "https://www.uiu.ac.bd/academics/calendar/spring-2027-trimester-undergraduate-programs/",
-      "reason": "could not find all three installment dates"
-    },
-    {
-      "title": "Summer 2027 academic calendar",
-      "url": "https://www.uiu.ac.bd/academics/calendar/summer-2027-trimester-undergraduate-programs/",
-      "reason": "could not find all three installment dates"
-    },
-    {
-      "title": "Scholarship and waiver policy",
-      "url": "https://www.uiu.ac.bd/admission/tuition-fees-payment-policies/scholarship-tuition-fee-and-other-fees-waiver-policy/",
-      "reason": "could not find the sibling/spouse waiver"
-    },
-    {
-      "title": "Tuition fees and waivers",
-      "url": "https://www.uiu.ac.bd/admission/tuition-fees-payment-policies/tuition-fees-waiver/",
-      "reason": "the rule about three installments is worded differently"
-    }
-  ],
+  "checked": "2026-12-26",
+  "problems": [],
   "fees": {
     "publishedFeePerCredit": 6500,
     "trimesterFee": 6500,
